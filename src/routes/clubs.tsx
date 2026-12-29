@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bot, Brush, Scissors, ShoppingBag } from "lucide-react";
+import { Bot, Brush, Gem, Palette, Scissors, Spool } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,30 +8,42 @@ const clubs = [
   {
     slug: "art-club",
     title: "Art Club",
-    icon: Brush,
+    tagline: "Imagine. Create. Express.",
+    icon: Palette,
     summary:
       "Drawing, painting, pottery, clay modelling, mixed-media art, creative crafts and textile and bead art.",
   },
   {
     slug: "fashion-club",
-    title: "Fashion Club",
+    title: "Fashion & Design Club",
+    tagline: "Think it. Design it. Make it.",
     icon: Scissors,
     summary:
-      "Fashion illustration, clothing design, styling, sewing and garment creation. Think it. Design it. Make it.",
+      "Fashion illustration, design concepts, colour and fabric exploration, and original creative collections.",
+  },
+  {
+    slug: "beading-club",
+    title: "Beading Club",
+    tagline: "Create. Connect. Make Something Beautiful.",
+    icon: Gem,
+    summary:
+      "Bracelet and necklace making, beaded accessories, colour combinations and decorative bead art.",
   },
   {
     slug: "crochet-club",
     title: "Crochet Club",
-    icon: ShoppingBag,
+    tagline: "Learn a Stitch. Create Something New.",
+    icon: Spool,
     summary:
-      "Crochet foundations, stitches, patterns, creative projects and handmade products — including the mandatory Crochet Book for the school programme.",
+      "Crochet tools, basic stitches, simple patterns, handmade accessories and small yarn projects.",
   },
   {
     slug: "ai-for-teens",
     title: "AI for Teens",
+    tagline: "Understand. Create. Innovate.",
     icon: Bot,
     summary:
-      "Technology and AI education for ages 13–18 with three learning tracks: Understand Technology, Create with Technology and Innovate with AI.",
+      "Technology education for ages 13–18 with three tracks: Understand Technology, Create with Technology and Innovate with AI.",
   },
 ];
 
@@ -44,12 +56,13 @@ function ClubsPage() {
     <div className="flex flex-col px-4 py-16 md:py-24">
       <div className="container mx-auto max-w-5xl">
         <div className="text-center">
-          <h1 className="font-heading text-4xl font-bold text-cocoa md:text-5xl">
+          <Brush className="mx-auto h-10 w-10 text-antique-gold" />
+          <h1 className="mt-4 font-heading text-4xl font-bold text-cocoa md:text-5xl">
             ChoraNami Clubs
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-cocoa/80">
-            Four creative spaces where young people develop skills, build confidence and share their
-            work with others.
+            Creative spaces where young people develop skills, build confidence and share their work
+            with others.
           </p>
         </div>
 
@@ -59,6 +72,7 @@ function ClubsPage() {
               <CardHeader>
                 <club.icon className="h-8 w-8 text-antique-gold" />
                 <CardTitle className="font-heading text-2xl text-cocoa">{club.title}</CardTitle>
+                <p className="text-sm font-medium text-antique-gold">{club.tagline}</p>
               </CardHeader>
               <CardContent>
                 <p className="text-cocoa/80">{club.summary}</p>

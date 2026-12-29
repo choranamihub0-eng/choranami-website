@@ -18,6 +18,7 @@ import { Route as HackathonsRouteImport } from './routes/hackathons'
 import { Route as LearningHubRouteImport } from './routes/learning-hub'
 import { Route as ClubsAiForTeensRouteImport } from './routes/clubs/ai-for-teens'
 import { Route as ClubsArtClubRouteImport } from './routes/clubs/art-club'
+import { Route as ClubsBeadingClubRouteImport } from './routes/clubs/beading-club'
 import { Route as ClubsCrochetClubRouteImport } from './routes/clubs/crochet-club'
 import { Route as ClubsFashionClubRouteImport } from './routes/clubs/fashion-club'
 
@@ -66,6 +67,11 @@ const ClubsArtClubRoute = ClubsArtClubRouteImport.update({
   path: '/art-club',
   getParentRoute: () => ClubsRoute,
 } as any)
+const ClubsBeadingClubRoute = ClubsBeadingClubRouteImport.update({
+  id: '/beading-club',
+  path: '/beading-club',
+  getParentRoute: () => ClubsRoute,
+} as any)
 const ClubsCrochetClubRoute = ClubsCrochetClubRouteImport.update({
   id: '/crochet-club',
   path: '/crochet-club',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/learning-hub': typeof LearningHubRoute
   '/clubs/ai-for-teens': typeof ClubsAiForTeensRoute
   '/clubs/art-club': typeof ClubsArtClubRoute
+  '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
 }
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/learning-hub': typeof LearningHubRoute
   '/clubs/ai-for-teens': typeof ClubsAiForTeensRoute
   '/clubs/art-club': typeof ClubsArtClubRoute
+  '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
 }
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/learning-hub': typeof LearningHubRoute
   '/clubs/ai-for-teens': typeof ClubsAiForTeensRoute
   '/clubs/art-club': typeof ClubsArtClubRoute
+  '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
 }
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/learning-hub'
     | '/clubs/ai-for-teens'
     | '/clubs/art-club'
+    | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/learning-hub'
     | '/clubs/ai-for-teens'
     | '/clubs/art-club'
+    | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
   id:
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/learning-hub'
     | '/clubs/ai-for-teens'
     | '/clubs/art-club'
+    | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
   fileRoutesById: FileRoutesById
@@ -234,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClubsArtClubRouteImport
       parentRoute: typeof ClubsRoute
     }
+    '/clubs/beading-club': {
+      id: '/clubs/beading-club'
+      path: '/beading-club'
+      fullPath: '/clubs/beading-club'
+      preLoaderRoute: typeof ClubsBeadingClubRouteImport
+      parentRoute: typeof ClubsRoute
+    }
     '/clubs/crochet-club': {
       id: '/clubs/crochet-club'
       path: '/crochet-club'
@@ -254,6 +273,7 @@ declare module '@tanstack/react-router' {
 interface ClubsRouteChildren {
   ClubsAiForTeensRoute: typeof ClubsAiForTeensRoute
   ClubsArtClubRoute: typeof ClubsArtClubRoute
+  ClubsBeadingClubRoute: typeof ClubsBeadingClubRoute
   ClubsCrochetClubRoute: typeof ClubsCrochetClubRoute
   ClubsFashionClubRoute: typeof ClubsFashionClubRoute
 }
@@ -261,6 +281,7 @@ interface ClubsRouteChildren {
 const ClubsRouteChildren: ClubsRouteChildren = {
   ClubsAiForTeensRoute: ClubsAiForTeensRoute,
   ClubsArtClubRoute: ClubsArtClubRoute,
+  ClubsBeadingClubRoute: ClubsBeadingClubRoute,
   ClubsCrochetClubRoute: ClubsCrochetClubRoute,
   ClubsFashionClubRoute: ClubsFashionClubRoute,
 }
