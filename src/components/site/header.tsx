@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,29 @@ const navItems = [
   { label: "Contact", to: "/contact" },
 ];
 
+const LOGO_URL = "/__l5e/assets-v1/c8209ed8-3c7a-4181-96e7-41f73226b982/choranami-logo.jpg";
+
+function BrandLogo() {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  return (
+    <Link to="/" className="flex items-center gap-2">
+      {imgFailed ? (
+        <span className="font-heading text-xl font-semibold tracking-tight text-primary">
+          ChoraNami
+        </span>
+      ) : (
+        <img
+          src={LOGO_URL}
+          alt="ChoraNami"
+          className="h-10 w-auto object-contain"
+          onError={() => setImgFailed(true)}
+        />
+      )}
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const routerState = useRouterState();
@@ -23,11 +46,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="font-heading text-xl font-semibold tracking-tight text-primary">
-            ChoraNami
-          </span>
-        </Link>
+        <BrandLogo />
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-1 md:flex">
@@ -74,7 +93,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72 bg-background">
             <div className="flex flex-col gap-4 pt-6">
-              <span className="font-heading text-xl font-semibold text-primary">Menu</span>
+              <BrandLogo />
               {navItems.map((item) => (
                 <Link
                   key={item.to}

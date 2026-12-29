@@ -16,21 +16,21 @@ function HomePage() {
       <section className="relative overflow-hidden bg-warm-ivory px-4 py-20 md:py-28">
         <div className="container mx-auto max-w-5xl text-center">
           <span className="inline-block rounded-full border border-antique-gold/40 bg-antique-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cocoa">
-            Creativity, learning & entrepreneurship
+            ChoraNami Learning Hub
           </span>
           <h1 className="mt-6 font-heading text-4xl font-bold leading-tight text-cocoa md:text-6xl">
-            Think It. Build It. Change Something.
+            AI for Teens: Understand. Create. Innovate.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-cocoa/80 md:text-xl">
-            Discover hackathons, innovation challenges and opportunities to turn your ideas into
-            real-world solutions.
+            A digital learning platform where young people aged 13–18 explore technology, build
+            projects and develop ideas with AI.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Button asChild size="lg" className="bg-cocoa text-warm-ivory hover:bg-cocoa/90">
-              <Link to="/hackathons">Explore hackathons</Link>
+              <Link to="/learning-hub">Visit the Learning Hub</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link to="/learning-hub">Visit the Learning Hub</Link>
+              <Link to="/hackathons">Explore hackathons</Link>
             </Button>
           </div>
         </div>

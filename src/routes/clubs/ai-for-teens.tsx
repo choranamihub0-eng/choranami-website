@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bot, Cpu, Lightbulb, Rocket } from "lucide-react";
+import { Bot, Cpu, ExternalLink, Lightbulb, Rocket } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/clubs/ai-for-teens")({
-  component: AiForTeensPage,
+  component: AiForTeensClubPage,
 });
 
 const tracks = [
@@ -14,39 +14,25 @@ const tracks = [
     icon: Cpu,
     title: "Understand Technology",
     description:
-      "Build digital literacy, learn how software and hardware work, and understand the real-world impact of technology.",
+      "Learners explore computers, digital technology, artificial intelligence and how technology works in everyday life.",
   },
   {
     step: "02",
     icon: Bot,
     title: "Create with Technology",
     description:
-      "Move from consumer to creator through hands-on projects in coding, apps, websites and digital media.",
+      "Learners use digital tools to develop creative work, explore graphic design, branding and website development.",
   },
   {
     step: "03",
     icon: Rocket,
     title: "Innovate with AI",
     description:
-      "Explore artificial intelligence tools, experiment responsibly and develop ideas that solve real problems.",
+      "Learners explore AI applications, develop ideas, solve problems and work towards practical digital projects.",
   },
 ];
 
-const skills = [
-  "Computational thinking",
-  "Digital creativity",
-  "Responsible tech use",
-  "Project-based problem-solving",
-];
-
-const projects = [
-  "Simple apps and websites",
-  "AI-assisted design projects",
-  "Digital prototypes",
-  "Tech-driven solutions",
-];
-
-function AiForTeensPage() {
+function AiForTeensClubPage() {
   return (
     <div className="flex flex-col px-4 py-16 md:py-24">
       <div className="container mx-auto max-w-5xl">
@@ -58,14 +44,14 @@ function AiForTeensPage() {
         <div className="text-center">
           <Lightbulb className="mx-auto h-10 w-10 text-antique-gold" />
           <h1 className="mt-4 font-heading text-4xl font-bold text-cocoa md:text-5xl">
-            AI for Teens
+            AI for Teens Club
           </h1>
           <p className="mt-3 font-heading text-2xl font-semibold text-cocoa">
             Understand. Create. Innovate.
           </p>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-cocoa/80">
-            Technology and AI education for ages 13–18. Three learning tracks take teens from
-            digital literacy to building real, responsible projects with AI.
+          <p className="mx-auto mt-4 max-w-3xl text-lg text-cocoa/80">
+            Technology and AI education for ages 13–18. This is the same programme offered through
+            the ChoraNami Learning Hub, delivered here as a guided club experience.
           </p>
         </div>
 
@@ -88,43 +74,27 @@ function AiForTeensPage() {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Card className="border-border/60 bg-card">
-            <CardHeader>
-              <Bot className="h-7 w-7 text-antique-gold" />
-              <CardTitle className="font-heading text-lg text-cocoa">Skills developed</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2 text-cocoa/80">
-                {skills.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-golden-yellow" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-          <Card className="border-border/60 bg-card">
-            <CardHeader>
-              <Rocket className="h-7 w-7 text-antique-gold" />
-              <CardTitle className="font-heading text-lg text-cocoa">Example projects</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2 text-cocoa/80">
-                {projects.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-golden-yellow" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+        <div className="mt-12 rounded-2xl border border-border/60 bg-card p-8 text-center">
+          <h2 className="font-heading text-2xl font-semibold text-cocoa">
+            Also on the Learning Hub
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-cocoa/80">
+            For the full programme overview, module information and enrolment details, visit the
+            ChoraNami Learning Hub page.
+          </p>
+          <Button
+            asChild
+            variant="outline"
+            className="mt-6 border-cocoa/30 text-cocoa hover:bg-cocoa/5"
+          >
+            <Link to="/learning-hub">
+              Visit Learning Hub <ExternalLink className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
         </div>
 
         <div className="mt-12 text-center">
-          <p className="text-cocoa/80">Ages 13–18. No prior experience needed for Track 1.</p>
+          <p className="text-cocoa/80">Interested in joining the AI for Teens Club?</p>
           <Button asChild className="mt-4 bg-cocoa text-warm-ivory hover:bg-cocoa/90">
             <Link to="/contact">Enquire About This Club</Link>
           </Button>

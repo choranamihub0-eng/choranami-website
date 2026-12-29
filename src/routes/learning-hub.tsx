@@ -1,13 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, Bot, CheckCircle, Cpu, Lightbulb, Lock, Rocket, Trophy, Users } from "lucide-react";
+import { Bot, BookOpen, CheckCircle, Cpu, Lightbulb, Lock, Rocket, Trophy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/learning-hub")({
   component: LearningHubPage,
@@ -39,32 +34,25 @@ const tracks = [
 
 const journeySteps = [
   {
-    icon: Users,
-    title: "Enquire & register",
-    description: "Learners or guardians express interest and provide the required information.",
+    icon: Lightbulb,
+    title: "Enquire",
+    description: "Learners or guardians express interest and tell us a little about their goals.",
   },
   {
     icon: CheckCircle,
-    title: "Account setup",
-    description: "Admin creates the learner account and assigns the relevant module.",
+    title: "Register",
+    description: "A place is reserved and the learner is set up on the platform.",
   },
   {
     icon: Lock,
-    title: "Payment verification",
-    description: "Payment is recorded and verified before access is approved.",
+    title: "Access",
+    description: "Module access is confirmed once everything is in place.",
   },
   {
     icon: BookOpen,
-    title: "Learn & submit",
-    description: "Learners access lessons, complete activities and submit projects.",
+    title: "Learn",
+    description: "Learners work through lessons, complete activities and submit projects.",
   },
-];
-
-const roles = [
-  { role: "Admin", responsibility: "Manage learners, modules, payments and access." },
-  { role: "Tutor / Facilitator", responsibility: "Deliver lessons, provide resources, guide learners and assess work." },
-  { role: "Reviewer", responsibility: "Review submissions and provide feedback." },
-  { role: "Learner", responsibility: "Access assigned modules, complete lessons and submit projects." },
 ];
 
 function LearningHubPage() {
@@ -75,14 +63,14 @@ function LearningHubPage() {
         <div className="text-center">
           <Lightbulb className="mx-auto h-10 w-10 text-antique-gold" />
           <h1 className="mt-4 font-heading text-4xl font-bold text-cocoa md:text-5xl">
-            ChoraNami Learning Hub
+            AI for Teens
           </h1>
           <p className="mt-3 font-heading text-2xl font-semibold text-cocoa">
-            AI for Teens
+            Understand. Create. Innovate.
           </p>
           <p className="mx-auto mt-4 max-w-3xl text-lg text-cocoa/80">
-            A digital learning platform for young people aged 13–18 who want to understand
-            technology, create with digital tools and innovate with AI.
+            The ChoraNami Learning Hub is a digital learning platform for young people aged 13–18.
+            Its current programme is AI for Teens.
           </p>
         </div>
 
@@ -92,8 +80,8 @@ function LearningHubPage() {
             <div>
               <h2 className="font-heading text-3xl font-bold text-cocoa">About the programme</h2>
               <p className="mt-4 text-cocoa/80">
-                AI for Teens is the Learning Hub&apos;s flagship programme. It is designed to take
-                learners from understanding how technology works to creating real projects with AI.
+                AI for Teens is a module-based programme that takes learners from understanding how
+                technology works to creating real projects with AI.
               </p>
             </div>
             <div className="space-y-4 text-cocoa/80">
@@ -106,8 +94,8 @@ function LearningHubPage() {
                 tracks supported by modules, lessons and practical projects.
               </p>
               <p>
-                <strong className="text-cocoa">How it works:</strong> Modules are assigned after
-                registration, payment and admin approval. Progress unlocks one step at a time.
+                <strong className="text-cocoa">How it works:</strong> Learners progress through
+                modules at their own pace, supported by tutors and reviewers.
               </p>
             </div>
           </div>
@@ -140,10 +128,12 @@ function LearningHubPage() {
 
         {/* Learning journey */}
         <section className="mt-16 rounded-2xl border border-border/60 bg-card p-8 md:p-12">
-          <h2 className="font-heading text-3xl font-bold text-cocoa">How the learning journey works</h2>
+          <h2 className="font-heading text-3xl font-bold text-cocoa">
+            How the learning journey works
+          </h2>
           <p className="mt-3 text-cocoa/80">
-            The Learning Hub uses modules rather than fixed classes. Each module contains lessons,
-            resources, practical activities and, where relevant, a project submission.
+            Modules contain lessons, resources, practical activities and project submissions.
+            Progress is tracked as learners complete each part.
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {journeySteps.map((step) => (
@@ -160,18 +150,19 @@ function LearningHubPage() {
         <section className="mt-16">
           <div className="grid gap-10 md:grid-cols-2 md:items-center">
             <div>
-              <h2 className="font-heading text-3xl font-bold text-cocoa">Projects and practical learning</h2>
+              <h2 className="font-heading text-3xl font-bold text-cocoa">
+                Projects and practical learning
+              </h2>
               <p className="mt-4 text-cocoa/80">
                 Learners apply what they study through practical activities and project submissions.
-                Work is reviewed by tutors and reviewers so learners receive clear feedback and know
-                how to improve.
+                Work is reviewed so learners receive clear feedback and know how to improve.
               </p>
               <ul className="mt-6 space-y-2 text-cocoa/80">
                 {[
                   "Hands-on activities linked to each module",
-                  "Project submissions with tutor feedback",
+                  "Project submissions with feedback",
                   "Progress tracking through completed lessons",
-                  "A personal dashboard after signing in",
+                  "Learning resources for each topic",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-golden-yellow" />
@@ -181,16 +172,21 @@ function LearningHubPage() {
               </ul>
             </div>
             <div className="rounded-2xl border border-border/60 bg-card p-8">
-              <h3 className="font-heading text-xl font-semibold text-cocoa">Learner dashboard</h3>
+              <h3 className="font-heading text-xl font-semibold text-cocoa">
+                Hackathons & challenges
+              </h3>
               <p className="mt-2 text-sm text-cocoa/80">
-                Signed-in learners can access their assigned modules, view progress, download
-                resources and keep track of hackathons and challenges.
+                Innovation opportunities are open to everyone, whether enrolled or not. See upcoming
+                hackathons and challenges on the Hackathons page.
               </p>
+              <Button asChild className="mt-4 bg-cocoa text-warm-ivory hover:bg-cocoa/90">
+                <Link to="/hackathons">View hackathons</Link>
+              </Button>
             </div>
           </div>
         </section>
 
-        {/* Hackathons */}
+        {/* Hackathons banner */}
         <section className="mt-16 rounded-2xl border border-border/60 bg-cocoa p-8 text-warm-ivory md:p-12">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
@@ -200,42 +196,26 @@ function LearningHubPage() {
                   Innovation
                 </span>
               </div>
-              <h2 className="mt-3 font-heading text-3xl font-bold">Hackathons & Challenges</h2>
+              <h2 className="mt-3 font-heading text-3xl font-bold">Join a hackathon</h2>
               <p className="mt-3 text-warm-ivory/80">
-                Innovation opportunities are visible to everyone, whether they are currently enrolled
-                or not. Check upcoming ChoraNami-organised and external hackathons here.
+                Hackathons, innovation challenges and project opportunities are a visible part of
+                the Learning Hub. Discover what is open now.
               </p>
             </div>
-            <Button
-              asChild
-              className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
-            >
-              <Link to="/hackathons">View hackathons</Link>
+            <Button asChild className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90">
+              <Link to="/hackathons">Explore opportunities</Link>
             </Button>
-          </div>
-        </section>
-
-        {/* Roles */}
-        <section className="mt-16">
-          <h2 className="text-center font-heading text-3xl font-bold text-cocoa">
-            Platform roles
-          </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {roles.map((item) => (
-              <div key={item.role} className="rounded-xl border border-border/60 bg-card p-5">
-                <h3 className="font-heading text-lg font-semibold text-cocoa">{item.role}</h3>
-                <p className="mt-2 text-sm text-cocoa/80">{item.responsibility}</p>
-              </div>
-            ))}
           </div>
         </section>
 
         {/* Enrolment CTA */}
         <section className="mt-16 text-center">
-          <h2 className="font-heading text-3xl font-bold text-cocoa md:text-4xl">Join the Learning Hub</h2>
+          <h2 className="font-heading text-3xl font-bold text-cocoa md:text-4xl">
+            Join the Learning Hub
+          </h2>
           <p className="mx-auto mt-4 max-w-2xl text-cocoa/80">
-            Enrolment information, registration and payment details are handled by the ChoraNami
-            team. Submit an enquiry and we will guide you through the next steps.
+            Registration and module enrolment are handled by the ChoraNami team. Send an enquiry and
+            we will guide you through the next steps.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button asChild size="lg" className="bg-cocoa text-warm-ivory hover:bg-cocoa/90">

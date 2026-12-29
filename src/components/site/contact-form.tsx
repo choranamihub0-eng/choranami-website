@@ -6,17 +6,17 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { submitContact } from "@/lib/contact";
 
 type TabKey = "enquire" | "sell" | "join";
+
+const SUBMISSION_TYPES: Record<TabKey, "enquiry" | "creator_application" | "learning_hub"> = {
+  enquire: "enquiry",
+  sell: "creator_application",
+  join: "learning_hub",
+};
 
 const FORMS: Record<
   TabKey,
@@ -27,6 +27,7 @@ const FORMS: Record<
     fields: { name: string; email: string; extra?: string; message: string };
     extras?: { label: string; placeholder: string };
     intro: string;
+    detailsKey: string;
   }
 > = {
   enquire: {
@@ -35,6 +36,7 @@ const FORMS: Record<
     subject: "General enquiry from ChoraNami website",
     fields: { name: "", email: "", message: "" },
     intro: "Ask us anything about ChoraNami, our clubs or how to get involved.",
+    detailsKey: "enquiry",
   },
   sell: {
     label: "Apply to sell",
@@ -47,6 +49,7 @@ const FORMS: Record<
     },
     intro:
       "Tell us what you make and we will review your application for the ChoraNami Made marketplace.",
+    detailsKey: "creator_application",
   },
   join: {
     label: "Join the Learning Hub",
@@ -58,6 +61,7 @@ const FORMS: Record<
       placeholder: "e.g. Grade 10",
     },
     intro: "Register your interest for the AI for Teens Learning Hub and upcoming programmes.",
+    detailsKey: "learning_hub",
   },
 };
 
@@ -68,14 +72,14 @@ export function ContactForm() {
     sell: { ...FORMS.sell.fields },
     join: { ...FORMS.join.fields },
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (tab: TabKey, field: string, value: string) => {
     setValues((prev) => ({ ...prev, [tab]: { ...prev[tab], [field]: value } }));
   };
 
-  const handleSubmit = (tab: TabKey) => (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const openMailto = (tab: TabKey) => {
     const data = values[tab];
     const subject = encodeURIComponent(FORMS[tab].subject);
     const body = encodeURIComponent(
@@ -84,30 +88,54 @@ export function ContactForm() {
       }\n\nMessage:\n${data.message}`,
     );
     window.location.href = `mailto:choranamihub0@gmail.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
   };
 
-  if (submitted) {
+  const handleSubmit = (tab: TabKey) => async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setStatus("submitting");
+    setErrorMessage("");
+
+    const data = values[tab];
+    const details: Record<string, string> = {};
+    if (data.extra) {
+      details[FORMS[tab].extras?.label ?? "extra"] = data.extra;
+    }
+
+    try {
+      await submitContact({
+        data: {
+          submission_type: SUBMISSION_TYPES[tab],
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          details,
+        },
+      });
+      setStatus("success");
+      setValues((prev) => ({
+        ...prev,
+        [tab]: { ...FORMS[tab].fields },
+      }));
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+      setErrorMessage(
+        error instanceof Error ? error.message : "Something went wrong. Please try again.",
+      );
+      // Give the visitor a reliable fallback if the database save fails.
+      openMailto(tab);
+    }
+  };
+
+  if (status === "success") {
     return (
       <div className="rounded-2xl border border-border/60 bg-card p-8 text-center md:p-12">
         <Mail className="mx-auto h-10 w-10 text-antique-gold" />
-        <h3 className="mt-4 font-heading text-2xl font-bold text-cocoa">Thank you</h3>
+        <h3 className="mt-4 font-heading text-2xl font-bold text-cocoa">Message sent</h3>
         <p className="mx-auto mt-2 max-w-md text-cocoa/80">
-          Your email client should have opened with your message addressed to us. If it did not, you
-          can also WhatsApp us on 071 326 8806.
+          Thank you. We have received your message and will get back to you soon.
         </p>
-        <Button
-          variant="outline"
-          className="mt-6"
-          onClick={() => {
-            setSubmitted(false);
-            setValues({
-              enquire: { ...FORMS.enquire.fields },
-              sell: { ...FORMS.sell.fields },
-              join: { ...FORMS.join.fields },
-            });
-          }}
-        >
+        <Button variant="outline" className="mt-6" onClick={() => setStatus("idle")}>
           Send another message
         </Button>
       </div>
@@ -140,6 +168,12 @@ export function ContactForm() {
               onSubmit={handleSubmit(key)}
               className="rounded-2xl border border-border/60 bg-card p-6 md:p-8"
             >
+              {status === "error" && (
+                <div className="mb-6 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
+                  {errorMessage || "We couldn't send your message."} If your email app opened, you
+                  can still send your enquiry directly.
+                </div>
+              )}
               <p className="mb-6 text-cocoa/80">{form.intro}</p>
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="space-y-2">
@@ -187,12 +221,22 @@ export function ContactForm() {
                 </div>
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Button type="submit" className="bg-cocoa text-warm-ivory hover:bg-cocoa/90">
-                  <Send className="mr-2 h-4 w-4" />
-                  Send message
+                <Button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="bg-cocoa text-warm-ivory hover:bg-cocoa/90"
+                >
+                  {status === "submitting" ? (
+                    "Sending..."
+                  ) : (
+                    <>
+                      <Send className="mr-2 h-4 w-4" />
+                      Send message
+                    </>
+                  )}
                 </Button>
                 <p className="text-xs text-muted-foreground">
-                  This will open your email app so you can send the message directly.
+                  Your message is saved securely and emailed to the team as a backup.
                 </p>
               </div>
             </form>
