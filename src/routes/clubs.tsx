@@ -1,8 +1,39 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Users, Sparkles, Calendar } from "lucide-react";
+import { Bot, Brush, Scissors, ShoppingBag } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+const clubs = [
+  {
+    slug: "art-club",
+    title: "Art Club",
+    icon: Brush,
+    summary:
+      "Drawing, painting, pottery, clay modelling, mixed-media art, creative crafts and textile and bead art.",
+  },
+  {
+    slug: "fashion-club",
+    title: "Fashion Club",
+    icon: Scissors,
+    summary:
+      "Fashion illustration, clothing design, styling, sewing and garment creation. Think it. Design it. Make it.",
+  },
+  {
+    slug: "crochet-club",
+    title: "Crochet Club",
+    icon: ShoppingBag,
+    summary:
+      "Crochet foundations, stitches, patterns, creative projects and handmade products — including the mandatory Crochet Book for the school programme.",
+  },
+  {
+    slug: "ai-for-teens",
+    title: "AI for Teens",
+    icon: Bot,
+    summary:
+      "Technology and AI education for ages 13–18 with three learning tracks: Understand Technology, Create with Technology and Innovate with AI.",
+  },
+];
 
 export const Route = createFileRoute("/clubs")({
   component: ClubsPage,
@@ -13,44 +44,31 @@ function ClubsPage() {
     <div className="flex flex-col px-4 py-16 md:py-24">
       <div className="container mx-auto max-w-5xl">
         <div className="text-center">
-          <Users className="mx-auto h-10 w-10 text-antique-gold" />
-          <h1 className="mt-4 font-heading text-4xl font-bold text-cocoa md:text-5xl">
-            Clubs & Programmes
+          <h1 className="font-heading text-4xl font-bold text-cocoa md:text-5xl">
+            ChoraNami Clubs
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-cocoa/80">
-            In-person and hybrid clubs where young people explore creativity, technology and
-            entrepreneurship together.
+            Four creative spaces where young people develop skills, build confidence and share their
+            work with others.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              icon: Sparkles,
-              title: "Creativity Club",
-              description:
-                "A space to try design, storytelling and digital making — no experience needed.",
-            },
-            {
-              icon: Users,
-              title: "Tech Club",
-              description:
-                "Weekly sessions on coding, AI basics and building real projects with peers.",
-            },
-            {
-              icon: Calendar,
-              title: "Startup Sprint",
-              description:
-                "Short programmes that take an idea from concept to pitch in a few weeks.",
-            },
-          ].map((club) => (
-            <Card key={club.title} className="border-border/60 bg-card">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {clubs.map((club) => (
+            <Card key={club.slug} className="border-border/60 bg-card">
               <CardHeader>
                 <club.icon className="h-8 w-8 text-antique-gold" />
-                <CardTitle className="font-heading text-xl text-cocoa">{club.title}</CardTitle>
+                <CardTitle className="font-heading text-2xl text-cocoa">{club.title}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-cocoa/80">{club.description}</p>
+                <p className="text-cocoa/80">{club.summary}</p>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="mt-6 border-cocoa/30 text-cocoa hover:bg-cocoa/5"
+                >
+                  <Link to={`/clubs/${club.slug}`}>Explore {club.title}</Link>
+                </Button>
               </CardContent>
             </Card>
           ))}

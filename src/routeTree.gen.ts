@@ -16,6 +16,10 @@ import { Route as ClubsRouteImport } from './routes/clubs'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HackathonsRouteImport } from './routes/hackathons'
 import { Route as LearningHubRouteImport } from './routes/learning-hub'
+import { Route as ClubsAiForTeensRouteImport } from './routes/clubs/ai-for-teens'
+import { Route as ClubsArtClubRouteImport } from './routes/clubs/art-club'
+import { Route as ClubsCrochetClubRouteImport } from './routes/clubs/crochet-club'
+import { Route as ClubsFashionClubRouteImport } from './routes/clubs/fashion-club'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,34 +56,66 @@ const LearningHubRoute = LearningHubRouteImport.update({
   path: '/learning-hub',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClubsAiForTeensRoute = ClubsAiForTeensRouteImport.update({
+  id: '/ai-for-teens',
+  path: '/ai-for-teens',
+  getParentRoute: () => ClubsRoute,
+} as any)
+const ClubsArtClubRoute = ClubsArtClubRouteImport.update({
+  id: '/art-club',
+  path: '/art-club',
+  getParentRoute: () => ClubsRoute,
+} as any)
+const ClubsCrochetClubRoute = ClubsCrochetClubRouteImport.update({
+  id: '/crochet-club',
+  path: '/crochet-club',
+  getParentRoute: () => ClubsRoute,
+} as any)
+const ClubsFashionClubRoute = ClubsFashionClubRouteImport.update({
+  id: '/fashion-club',
+  path: '/fashion-club',
+  getParentRoute: () => ClubsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/choranami-made': typeof ChoranamiMadeRoute
   '/choranami-studio': typeof ChoranamiStudioRoute
-  '/clubs': typeof ClubsRoute
+  '/clubs': typeof ClubsRouteWithChildren
   '/contact': typeof ContactRoute
   '/hackathons': typeof HackathonsRoute
   '/learning-hub': typeof LearningHubRoute
+  '/clubs/ai-for-teens': typeof ClubsAiForTeensRoute
+  '/clubs/art-club': typeof ClubsArtClubRoute
+  '/clubs/crochet-club': typeof ClubsCrochetClubRoute
+  '/clubs/fashion-club': typeof ClubsFashionClubRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/choranami-made': typeof ChoranamiMadeRoute
   '/choranami-studio': typeof ChoranamiStudioRoute
-  '/clubs': typeof ClubsRoute
+  '/clubs': typeof ClubsRouteWithChildren
   '/contact': typeof ContactRoute
   '/hackathons': typeof HackathonsRoute
   '/learning-hub': typeof LearningHubRoute
+  '/clubs/ai-for-teens': typeof ClubsAiForTeensRoute
+  '/clubs/art-club': typeof ClubsArtClubRoute
+  '/clubs/crochet-club': typeof ClubsCrochetClubRoute
+  '/clubs/fashion-club': typeof ClubsFashionClubRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/choranami-made': typeof ChoranamiMadeRoute
   '/choranami-studio': typeof ChoranamiStudioRoute
-  '/clubs': typeof ClubsRoute
+  '/clubs': typeof ClubsRouteWithChildren
   '/contact': typeof ContactRoute
   '/hackathons': typeof HackathonsRoute
   '/learning-hub': typeof LearningHubRoute
+  '/clubs/ai-for-teens': typeof ClubsAiForTeensRoute
+  '/clubs/art-club': typeof ClubsArtClubRoute
+  '/clubs/crochet-club': typeof ClubsCrochetClubRoute
+  '/clubs/fashion-club': typeof ClubsFashionClubRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +127,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/hackathons'
     | '/learning-hub'
+    | '/clubs/ai-for-teens'
+    | '/clubs/art-club'
+    | '/clubs/crochet-club'
+    | '/clubs/fashion-club'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +140,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/hackathons'
     | '/learning-hub'
+    | '/clubs/ai-for-teens'
+    | '/clubs/art-club'
+    | '/clubs/crochet-club'
+    | '/clubs/fashion-club'
   id:
     | '__root__'
     | '/'
@@ -109,13 +153,17 @@ export interface FileRouteTypes {
     | '/contact'
     | '/hackathons'
     | '/learning-hub'
+    | '/clubs/ai-for-teens'
+    | '/clubs/art-club'
+    | '/clubs/crochet-club'
+    | '/clubs/fashion-club'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChoranamiMadeRoute: typeof ChoranamiMadeRoute
   ChoranamiStudioRoute: typeof ChoranamiStudioRoute
-  ClubsRoute: typeof ClubsRoute
+  ClubsRoute: typeof ClubsRouteWithChildren
   ContactRoute: typeof ContactRoute
   HackathonsRoute: typeof HackathonsRoute
   LearningHubRoute: typeof LearningHubRoute
@@ -172,14 +220,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearningHubRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clubs/ai-for-teens': {
+      id: '/clubs/ai-for-teens'
+      path: '/ai-for-teens'
+      fullPath: '/clubs/ai-for-teens'
+      preLoaderRoute: typeof ClubsAiForTeensRouteImport
+      parentRoute: typeof ClubsRoute
+    }
+    '/clubs/art-club': {
+      id: '/clubs/art-club'
+      path: '/art-club'
+      fullPath: '/clubs/art-club'
+      preLoaderRoute: typeof ClubsArtClubRouteImport
+      parentRoute: typeof ClubsRoute
+    }
+    '/clubs/crochet-club': {
+      id: '/clubs/crochet-club'
+      path: '/crochet-club'
+      fullPath: '/clubs/crochet-club'
+      preLoaderRoute: typeof ClubsCrochetClubRouteImport
+      parentRoute: typeof ClubsRoute
+    }
+    '/clubs/fashion-club': {
+      id: '/clubs/fashion-club'
+      path: '/fashion-club'
+      fullPath: '/clubs/fashion-club'
+      preLoaderRoute: typeof ClubsFashionClubRouteImport
+      parentRoute: typeof ClubsRoute
+    }
   }
 }
+
+interface ClubsRouteChildren {
+  ClubsAiForTeensRoute: typeof ClubsAiForTeensRoute
+  ClubsArtClubRoute: typeof ClubsArtClubRoute
+  ClubsCrochetClubRoute: typeof ClubsCrochetClubRoute
+  ClubsFashionClubRoute: typeof ClubsFashionClubRoute
+}
+
+const ClubsRouteChildren: ClubsRouteChildren = {
+  ClubsAiForTeensRoute: ClubsAiForTeensRoute,
+  ClubsArtClubRoute: ClubsArtClubRoute,
+  ClubsCrochetClubRoute: ClubsCrochetClubRoute,
+  ClubsFashionClubRoute: ClubsFashionClubRoute,
+}
+
+const ClubsRouteWithChildren = ClubsRoute._addFileChildren(ClubsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChoranamiMadeRoute: ChoranamiMadeRoute,
   ChoranamiStudioRoute: ChoranamiStudioRoute,
-  ClubsRoute: ClubsRoute,
+  ClubsRoute: ClubsRouteWithChildren,
   ContactRoute: ContactRoute,
   HackathonsRoute: HackathonsRoute,
   LearningHubRoute: LearningHubRoute,
