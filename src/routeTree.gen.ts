@@ -9,27 +9,181 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChoranamiMadeRouteImport } from './routes/choranami-made'
+import { Route as ChoranamiStudioRouteImport } from './routes/choranami-studio'
+import { Route as ClubsRouteImport } from './routes/clubs'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as HackathonsRouteImport } from './routes/hackathons'
+import { Route as LearningHubRouteImport } from './routes/learning-hub'
 
-export interface FileRoutesByFullPath {}
-export interface FileRoutesByTo {}
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChoranamiMadeRoute = ChoranamiMadeRouteImport.update({
+  id: '/choranami-made',
+  path: '/choranami-made',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChoranamiStudioRoute = ChoranamiStudioRouteImport.update({
+  id: '/choranami-studio',
+  path: '/choranami-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsRoute = ClubsRouteImport.update({
+  id: '/clubs',
+  path: '/clubs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HackathonsRoute = HackathonsRouteImport.update({
+  id: '/hackathons',
+  path: '/hackathons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningHubRoute = LearningHubRouteImport.update({
+  id: '/learning-hub',
+  path: '/learning-hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
+  '/choranami-made': typeof ChoranamiMadeRoute
+  '/choranami-studio': typeof ChoranamiStudioRoute
+  '/clubs': typeof ClubsRoute
+  '/contact': typeof ContactRoute
+  '/hackathons': typeof HackathonsRoute
+  '/learning-hub': typeof LearningHubRoute
+}
+export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/choranami-made': typeof ChoranamiMadeRoute
+  '/choranami-studio': typeof ChoranamiStudioRoute
+  '/clubs': typeof ClubsRoute
+  '/contact': typeof ContactRoute
+  '/hackathons': typeof HackathonsRoute
+  '/learning-hub': typeof LearningHubRoute
+}
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/choranami-made': typeof ChoranamiMadeRoute
+  '/choranami-studio': typeof ChoranamiStudioRoute
+  '/clubs': typeof ClubsRoute
+  '/contact': typeof ContactRoute
+  '/hackathons': typeof HackathonsRoute
+  '/learning-hub': typeof LearningHubRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: never
+  fullPaths:
+    | '/'
+    | '/choranami-made'
+    | '/choranami-studio'
+    | '/clubs'
+    | '/contact'
+    | '/hackathons'
+    | '/learning-hub'
   fileRoutesByTo: FileRoutesByTo
-  to: never
-  id: '__root__'
+  to:
+    | '/'
+    | '/choranami-made'
+    | '/choranami-studio'
+    | '/clubs'
+    | '/contact'
+    | '/hackathons'
+    | '/learning-hub'
+  id:
+    | '__root__'
+    | '/'
+    | '/choranami-made'
+    | '/choranami-studio'
+    | '/clubs'
+    | '/contact'
+    | '/hackathons'
+    | '/learning-hub'
   fileRoutesById: FileRoutesById
 }
-export interface RootRouteChildren {}
-
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {}
+export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  ChoranamiMadeRoute: typeof ChoranamiMadeRoute
+  ChoranamiStudioRoute: typeof ChoranamiStudioRoute
+  ClubsRoute: typeof ClubsRoute
+  ContactRoute: typeof ContactRoute
+  HackathonsRoute: typeof HackathonsRoute
+  LearningHubRoute: typeof LearningHubRoute
 }
 
-const rootRouteChildren: RootRouteChildren = {}
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/choranami-made': {
+      id: '/choranami-made'
+      path: '/choranami-made'
+      fullPath: '/choranami-made'
+      preLoaderRoute: typeof ChoranamiMadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/choranami-studio': {
+      id: '/choranami-studio'
+      path: '/choranami-studio'
+      fullPath: '/choranami-studio'
+      preLoaderRoute: typeof ChoranamiStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs': {
+      id: '/clubs'
+      path: '/clubs'
+      fullPath: '/clubs'
+      preLoaderRoute: typeof ClubsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hackathons': {
+      id: '/hackathons'
+      path: '/hackathons'
+      fullPath: '/hackathons'
+      preLoaderRoute: typeof HackathonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-hub': {
+      id: '/learning-hub'
+      path: '/learning-hub'
+      fullPath: '/learning-hub'
+      preLoaderRoute: typeof LearningHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
+}
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  ChoranamiMadeRoute: ChoranamiMadeRoute,
+  ChoranamiStudioRoute: ChoranamiStudioRoute,
+  ClubsRoute: ClubsRoute,
+  ContactRoute: ContactRoute,
+  HackathonsRoute: HackathonsRoute,
+  LearningHubRoute: LearningHubRoute,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
