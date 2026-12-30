@@ -12,6 +12,13 @@ import { submitContact } from "@/lib/contact";
 
 type TabKey = "enquire" | "sell" | "join";
 
+interface FormFields {
+  name: string;
+  email: string;
+  message: string;
+  extra?: string;
+}
+
 const SUBMISSION_TYPES: Record<TabKey, "enquiry" | "creator_application" | "learning_hub"> = {
   enquire: "enquiry",
   sell: "creator_application",
@@ -24,10 +31,9 @@ const FORMS: Record<
     label: string;
     icon: React.ElementType;
     subject: string;
-    fields: { name: string; email: string; extra?: string; message: string };
+    fields: FormFields;
     extras?: { label: string; placeholder: string };
     intro: string;
-    detailsKey: string;
   }
 > = {
   enquire: {
@@ -36,46 +42,45 @@ const FORMS: Record<
     subject: "General enquiry from ChoraNami website",
     fields: { name: "", email: "", message: "" },
     intro: "Ask us anything about ChoraNami, our clubs or how to get involved.",
-    detailsKey: "enquiry",
   },
   sell: {
     label: "Apply to sell",
     icon: Store,
     subject: "Application to sell on ChoraNami Made",
-    fields: { name: "", email: "", extra: "", message: "" },
+    fields: { name: "", email: "", message: "", extra: "" },
     extras: {
       label: "Product or craft category",
       placeholder: "e.g. Jewellery, digital art, knitwear",
     },
     intro:
       "Tell us what you make and we will review your application for the ChoraNami Made marketplace.",
-    detailsKey: "creator_application",
   },
   join: {
     label: "Join the Learning Hub",
     icon: UserPlus,
     subject: "Learning Hub registration interest",
-    fields: { name: "", email: "", extra: "", message: "" },
+    fields: { name: "", email: "", message: "", extra: "" },
     extras: {
       label: "Age group or grade",
       placeholder: "e.g. Grade 10",
     },
     intro: "Register your interest for the AI for Teens Learning Hub and upcoming programmes.",
-    detailsKey: "learning_hub",
   },
+};
+
+const DEFAULT_VALUES: Record<TabKey, FormFields> = {
+  enquire: { ...FORMS.enquire.fields },
+  sell: { ...FORMS.sell.fields },
+  join: { ...FORMS.join.fields },
 };
 
 export function ContactForm() {
   const [activeTab, setActiveTab] = useState<TabKey>("enquire");
-  const [values, setValues] = useState<Record<TabKey, Record<string, string>>>({
-    enquire: { ...FORMS.enquire.fields },
-    sell: { ...FORMS.sell.fields },
-    join: { ...FORMS.join.fields },
-  });
+  const [values, setValues] = useState<Record<TabKey, FormFields>>(DEFAULT_VALUES);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleChange = (tab: TabKey, field: string, value: string) => {
+  const handleChange = (tab: TabKey, field: keyof FormFields, value: string) => {
     setValues((prev) => ({ ...prev, [tab]: { ...prev[tab], [field]: value } }));
   };
 
@@ -112,10 +117,11 @@ export function ContactForm() {
         },
       });
       setStatus("success");
-      setValues((prev) => ({
-        ...prev,
-        [tab]: { ...FORMS[tab].fields },
-      }));
+      setValues({
+        enquire: { ...FORMS.enquire.fields },
+        sell: { ...FORMS.sell.fields },
+        join: { ...FORMS.join.fields },
+      });
     } catch (error) {
       console.error(error);
       setStatus("error");
@@ -135,7 +141,18 @@ export function ContactForm() {
         <p className="mx-auto mt-2 max-w-md text-cocoa/80">
           Thank you. We have received your message and will get back to you soon.
         </p>
-        <Button variant="outline" className="mt-6" onClick={() => setStatus("idle")}>
+        <Button
+          variant="outline"
+          className="mt-6"
+          onClick={() => {
+            setStatus("idle");
+            setValues({
+              enquire: { ...FORMS.enquire.fields },
+              sell: { ...FORMS.sell.fields },
+              join: { ...FORMS.join.fields },
+            });
+          }}
+        >
           Send another message
         </Button>
       </div>

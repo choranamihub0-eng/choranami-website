@@ -1,9 +1,21 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Lightbulb, Trophy, Users } from "lucide-react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import {
+  Bot,
+  Brush,
+  Gem,
+  Mail,
+  MessageCircle,
+  Palette,
+  PartyPopper,
+  Scissors,
+  Spool,
+  Store,
+  Users,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import learningEditorial from "@/assets/learning-editorial.jpg";
+import { ContactForm } from "@/components/site/contact-form";
+import { Logo } from "@/components/site/logo";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -13,172 +25,270 @@ function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-warm-ivory px-4 py-20 md:py-28">
+      <section className="bg-warm-ivory px-4 py-20 md:py-28">
         <div className="container mx-auto max-w-5xl text-center">
-          <span className="inline-block rounded-full border border-antique-gold/40 bg-antique-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cocoa">
-            ChoraNami Learning Hub
-          </span>
-          <h1 className="mt-6 font-heading text-4xl font-bold leading-tight text-cocoa md:text-6xl">
-            AI for Teens: Understand. Create. Innovate.
+          <Logo className="mx-auto h-24 md:h-32" fallbackClassName="text-5xl md:text-6xl" />
+          <h1 className="mt-6 font-heading text-5xl font-bold text-cocoa md:text-6xl lg:text-7xl">
+            Let's create together
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-cocoa/80 md:text-xl">
-            A digital learning platform where young people aged 13–18 explore technology, build
-            projects and develop ideas with AI.
+          <p className="mx-auto mt-6 max-w-3xl text-lg text-cocoa/80 md:text-xl">
+            A Kenyan creative learning and entrepreneurship brand using art, crafts, design and
+            technology to help children, teenagers and adults discover their creativity, develop
+            practical skills and turn ideas into creations.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Button asChild size="lg" className="bg-cocoa text-warm-ivory hover:bg-cocoa/90">
-              <Link to="/learning-hub">Visit the Learning Hub</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/hackathons">Explore hackathons</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Homepage feature */}
-      <section className="px-4 py-16 md:py-24">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid items-center gap-10 md:grid-cols-2">
-            <div>
-              <h2 className="font-heading text-3xl font-bold text-cocoa md:text-4xl">
-                A learning space built for young innovators
-              </h2>
-              <p className="mt-4 text-cocoa/80">
-                The AI for Teens Learning Hub is where learners understand technology, create
-                projects, and build with confidence.
-              </p>
-              <ul className="mt-6 space-y-3">
-                {[
-                  "Hands-on AI, coding and maker projects",
-                  "Learn with peers and mentors",
-                  "Showcase work to real audiences",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-cocoa/80">
-                    <span className="mt-1 inline-block h-2 w-2 flex-shrink-0 rounded-full bg-antique-gold" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                asChild
-                className="mt-8 bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
-              >
-                <Link to="/learning-hub">
-                  Explore the Learning Hub <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-            <div className="overflow-hidden rounded-2xl border border-border/60 shadow-sm">
-              <img
-                src={learningEditorial}
-                alt="Teens learning and creating together"
-                className="h-64 w-full object-cover md:h-80"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Learning tracks */}
-      <section className="bg-warm-ivory/50 px-4 py-16">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center">
-            <h2 className="font-heading text-3xl font-bold text-cocoa">Our Learning Tracks</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-cocoa/70">
-              Three paths designed to take learners from curious to capable.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                icon: Lightbulb,
-                title: "Understand AI",
-                description:
-                  "Build a strong foundation in artificial intelligence, data and responsible tech.",
-              },
-              {
-                icon: BookOpen,
-                title: "Create Projects",
-                description:
-                  "Move from tutorials to original projects you can share and iterate on.",
-              },
-              {
-                icon: Trophy,
-                title: "Lead & Innovate",
-                description: "Develop leadership skills by launching ideas and guiding others.",
-              },
-            ].map((track) => (
-              <Card key={track.title} className="border-border/60 bg-card">
-                <CardHeader>
-                  <track.icon className="h-8 w-8 text-antique-gold" />
-                  <CardTitle className="font-heading text-xl text-cocoa">{track.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-cocoa/80">{track.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Hackathons */}
-      <section className="px-4 py-16 md:py-24">
-        <div className="container mx-auto max-w-6xl">
-          <div className="rounded-2xl border border-border/60 bg-card p-8 md:p-12">
-            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-              <div className="max-w-xl">
-                <h2 className="font-heading text-3xl font-bold text-cocoa">
-                  Hackathons & Innovation Challenges
-                </h2>
-                <p className="mt-3 text-cocoa/80">
-                  Upcoming opportunities for teens to learn, create, participate and innovate. See
-                  what is open now.
-                </p>
-              </div>
-              <Button asChild size="lg" className="bg-cocoa text-warm-ivory hover:bg-cocoa/90">
-                <Link to="/hackathons">View opportunities</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Student projects */}
-      <section className="bg-warm-ivory/50 px-4 py-16">
-        <div className="container mx-auto max-w-6xl text-center">
-          <Users className="mx-auto h-10 w-10 text-antique-gold" />
-          <h2 className="mt-4 font-heading text-3xl font-bold text-cocoa">Student Projects</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-cocoa/70">
-            A showcase of selected work from our community. Coming soon — watch this space.
-          </p>
-        </div>
-      </section>
-
-      {/* Join */}
-      <section className="px-4 py-16 md:py-24">
-        <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="font-heading text-3xl font-bold text-cocoa md:text-4xl">
-            Join the Learning Hub
-          </h2>
-          <p className="mt-4 text-cocoa/80">
-            Register your interest and be the first to know about new programmes, hackathons and
-            events.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button
               asChild
               size="lg"
               className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
             >
-              <Link to="/contact">Join now</Link>
+              <Link to="/clubs">Explore ChoraNami</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
-                WhatsApp us
-              </a>
+              <Link to="/contact">Contact us</Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* What ChoraNami does */}
+      <section className="px-4 py-16 md:py-24">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center">
+            <h2 className="font-heading text-3xl font-bold text-cocoa md:text-4xl">
+              What ChoraNami does
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-cocoa/70">
+              Four connected spaces for creativity, learning and entrepreneurship.
+            </p>
+          </div>
+
+          <div className="mt-10 grid auto-rows-[minmax(10rem,auto)] gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {/* Clubs — large */}
+            <Link
+              to="/clubs"
+              className="group relative overflow-hidden rounded-3xl bg-cocoa p-8 text-warm-ivory transition-transform hover:-translate-y-1 md:col-span-2 md:row-span-2"
+            >
+              <Brush className="h-10 w-10 text-golden-yellow" />
+              <h3 className="mt-4 font-heading text-2xl font-bold md:text-3xl">Clubs</h3>
+              <p className="mt-2 max-w-sm text-warm-ivory/80">
+                Art, Fashion, Crochet and AI for Teens — weekly creative spaces for young people.
+              </p>
+              <span className="absolute bottom-6 right-6 rounded-full bg-golden-yellow px-4 py-2 text-sm font-semibold text-cocoa opacity-0 transition-opacity group-hover:opacity-100">
+                Explore clubs
+              </span>
+            </Link>
+
+            {/* ChoraNami Made */}
+            <Link
+              to="/choranami-made"
+              className="group relative overflow-hidden rounded-3xl bg-card p-6 text-cocoa ring-1 ring-border/60 transition-transform hover:-translate-y-1 lg:col-span-1"
+            >
+              <Store className="h-8 w-8 text-antique-gold" />
+              <h3 className="mt-3 font-heading text-xl font-bold">ChoraNami Made</h3>
+              <p className="mt-2 text-sm text-cocoa/80">
+                A curated marketplace for young creators.
+              </p>
+            </Link>
+
+            {/* ChoraNami Studio */}
+            <Link
+              to="/choranami-studio"
+              className="group relative overflow-hidden rounded-3xl bg-card p-6 text-cocoa ring-1 ring-border/60 transition-transform hover:-translate-y-1 lg:col-span-1"
+            >
+              <Palette className="h-8 w-8 text-antique-gold" />
+              <h3 className="mt-3 font-heading text-xl font-bold">ChoraNami Studio</h3>
+              <p className="mt-2 text-sm text-cocoa/80">ChoraNami's own creative products.</p>
+            </Link>
+
+            {/* AI for Teens Learning Hub */}
+            <Link
+              to="/learning-hub"
+              className="group flex flex-col justify-between rounded-3xl bg-warm-ivory/50 p-6 text-cocoa ring-1 ring-border/60 transition-transform hover:-translate-y-1 md:col-span-2 lg:col-span-2"
+            >
+              <div>
+                <Bot className="h-8 w-8 text-antique-gold" />
+                <h3 className="mt-3 font-heading text-xl font-bold">AI for Teens Learning Hub</h3>
+                <p className="mt-2 text-cocoa/80">
+                  Technology and AI education for teenagers. Visit the Learning Hub to learn more.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center text-sm font-semibold text-antique-gold group-hover:underline">
+                Visit the Learning Hub
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Clubs & programmes highlight */}
+      <section className="bg-warm-ivory/50 px-4 py-16 md:py-24">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center">
+            <h2 className="font-heading text-3xl font-bold text-cocoa md:text-4xl">
+              Clubs & programmes
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-cocoa/70">
+              Hands-on creative programmes for every interest and age group.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                icon: Palette,
+                title: "Art Club",
+                description: "Drawing, painting, pottery, beading and embroidery.",
+              },
+              {
+                icon: Scissors,
+                title: "Fashion & Design Club",
+                description: "Think it. Design it. Make it.",
+              },
+              {
+                icon: Spool,
+                title: "Crochet Club",
+                description: "Learn stitches, follow patterns and create handmade pieces.",
+              },
+              {
+                icon: PartyPopper,
+                title: "Party Boom",
+                description: "Creative parties filled with art, crafts and memorable making.",
+              },
+              {
+                icon: Users,
+                title: "Artogether",
+                description: "Group creative experiences for teams, families and communities.",
+              },
+              {
+                icon: Gem,
+                title: "Beading Club",
+                description: "Create beaded accessories and decorative bead art.",
+              },
+            ].map((club) => (
+              <div
+                key={club.title}
+                className="rounded-3xl bg-card p-6 ring-1 ring-border/60 transition-transform hover:-translate-y-1"
+              >
+                <club.icon className="h-8 w-8 text-antique-gold" />
+                <h3 className="mt-4 font-heading text-xl font-bold text-cocoa">{club.title}</h3>
+                <p className="mt-2 text-cocoa/80">{club.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* For schools */}
+      <section className="bg-cocoa px-4 py-16 text-warm-ivory md:py-24">
+        <div className="container mx-auto max-w-5xl">
+          <div className="text-center">
+            <h2 className="font-heading text-3xl font-bold md:text-4xl">For schools</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-warm-ivory/80">
+              Bring practical creativity into the school week.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              "Weekly practical clubs",
+              "10 lessons per term",
+              "Materials and aprons provided",
+              "End-of-term reporting",
+            ].map((item) => (
+              <div
+                key={item}
+                className="rounded-2xl border border-warm-ivory/10 bg-warm-ivory/5 p-6 text-center"
+              >
+                <p className="font-medium text-warm-ivory">{item}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Button
+              asChild
+              size="lg"
+              className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
+            >
+              <Link to="/contact">Bring ChoraNami to your school</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Why ChoraNami */}
+      <section className="px-4 py-16 md:py-24">
+        <div className="container mx-auto max-w-5xl">
+          <div className="text-center">
+            <h2 className="font-heading text-3xl font-bold text-cocoa md:text-4xl">
+              Why ChoraNami
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-cocoa/70">
+              Creativity is a skill. We help people grow it.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: "Confidence",
+                description: "Learners gain the confidence to try, make mistakes and try again.",
+              },
+              {
+                title: "Practical skills",
+                description:
+                  "Every programme teaches techniques and habits that can be used again and again.",
+              },
+              {
+                title: "Opportunities to create",
+                description:
+                  "Space, tools and guidance to imagine, create and build something of their own.",
+              },
+            ].map((reason) => (
+              <div
+                key={reason.title}
+                className="rounded-3xl bg-warm-ivory/50 p-8 text-center ring-1 ring-border/60"
+              >
+                <h3 className="font-heading text-2xl font-bold text-cocoa">{reason.title}</h3>
+                <p className="mt-3 text-cocoa/80">{reason.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="bg-warm-ivory/50 px-4 py-16 md:py-24">
+        <div className="container mx-auto max-w-4xl">
+          <div className="text-center">
+            <h2 className="font-heading text-3xl font-bold text-cocoa md:text-4xl">Get in touch</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-cocoa/70">
+              Send an enquiry, or reach out directly via email or WhatsApp.
+            </p>
+          </div>
+          <div className="mt-10">
+            <ContactForm />
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <a
+              href="mailto:choranamihub0@gmail.com"
+              className="flex items-center justify-center gap-3 rounded-3xl border border-border/60 bg-card p-6 text-cocoa transition-colors hover:bg-warm-ivory"
+            >
+              <Mail className="h-6 w-6 text-antique-gold" />
+              <div className="text-center">
+                <p className="font-semibold">Email us</p>
+                <p className="text-sm text-cocoa/70">choranamihub0@gmail.com</p>
+              </div>
+            </a>
+            <a
+              href="https://wa.me/254713268806"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-3 rounded-3xl border border-border/60 bg-card p-6 text-cocoa transition-colors hover:bg-warm-ivory"
+            >
+              <MessageCircle className="h-6 w-6 text-antique-gold" />
+              <div className="text-center">
+                <p className="font-semibold">WhatsApp us</p>
+                <p className="text-sm text-cocoa/70">0713 268 806</p>
+              </div>
+            </a>
           </div>
         </div>
       </section>

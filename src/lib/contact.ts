@@ -6,11 +6,13 @@ const contactSchema = z.object({
   name: z.string().min(1).max(200),
   email: z.string().email().max(200),
   message: z.string().min(1).max(5000),
-  details: z.record(z.unknown()).optional(),
+  details: z.record(z.string(), z.string()).optional(),
 });
 
+export type ContactSubmissionInput = z.infer<typeof contactSchema>;
+
 export const submitContact = createServerFn({ method: "POST" })
-  .validator((data: unknown) => contactSchema.parse(data))
+  .validator(contactSchema)
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 

@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const clubs = [
   {
-    slug: "art-club",
+    to: "/clubs/art-club",
     title: "Art Club",
     tagline: "Imagine. Create. Express.",
     icon: Palette,
@@ -14,7 +14,7 @@ const clubs = [
       "Drawing, painting, pottery, clay modelling, mixed-media art, creative crafts and textile and bead art.",
   },
   {
-    slug: "fashion-club",
+    to: "/clubs/fashion-club",
     title: "Fashion & Design Club",
     tagline: "Think it. Design it. Make it.",
     icon: Scissors,
@@ -22,7 +22,7 @@ const clubs = [
       "Fashion illustration, design concepts, colour and fabric exploration, and original creative collections.",
   },
   {
-    slug: "beading-club",
+    to: "/clubs/beading-club",
     title: "Beading Club",
     tagline: "Create. Connect. Make Something Beautiful.",
     icon: Gem,
@@ -30,7 +30,7 @@ const clubs = [
       "Bracelet and necklace making, beaded accessories, colour combinations and decorative bead art.",
   },
   {
-    slug: "crochet-club",
+    to: "/clubs/crochet-club",
     title: "Crochet Club",
     tagline: "Learn a Stitch. Create Something New.",
     icon: Spool,
@@ -38,14 +38,14 @@ const clubs = [
       "Crochet tools, basic stitches, simple patterns, handmade accessories and small yarn projects.",
   },
   {
-    slug: "ai-for-teens",
+    to: "/clubs/ai-for-teens",
     title: "AI for Teens",
     tagline: "Understand. Create. Innovate.",
     icon: Bot,
     summary:
-      "Technology education for ages 13–18 with three tracks: Understand Technology, Create with Technology and Innovate with AI.",
+      "Technology education for ages 13–18. Club version of the ChoraNami Learning Hub programme.",
   },
-];
+] as const;
 
 export const Route = createFileRoute("/clubs")({
   component: ClubsPage,
@@ -68,7 +68,7 @@ function ClubsPage() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {clubs.map((club) => (
-            <Card key={club.slug} className="border-border/60 bg-card">
+            <Card key={club.to} className="border-border/60 bg-card">
               <CardHeader>
                 <club.icon className="h-8 w-8 text-antique-gold" />
                 <CardTitle className="font-heading text-2xl text-cocoa">{club.title}</CardTitle>
@@ -81,7 +81,7 @@ function ClubsPage() {
                   variant="outline"
                   className="mt-6 border-cocoa/30 text-cocoa hover:bg-cocoa/5"
                 >
-                  <Link to={`/clubs/${club.slug}`}>Explore {club.title}</Link>
+                  <Link to={club.to}>Explore {club.title}</Link>
                 </Button>
               </CardContent>
             </Card>

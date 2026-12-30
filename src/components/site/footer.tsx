@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Mail, MessageCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/site/logo";
 
 const footerLinks = [
   { label: "Home", to: "/" },
@@ -19,8 +20,10 @@ export function SiteFooter() {
       <div className="container mx-auto px-4 py-12">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <h3 className="font-heading text-2xl font-semibold">ChoraNami</h3>
-            <p className="mt-2 max-w-xs text-sm/6 text-warm-ivory/80">
+            <Link to="/" className="inline-block">
+              <Logo theme="dark" className="max-w-[10rem]" />
+            </Link>
+            <p className="mt-4 max-w-xs text-sm/6 text-warm-ivory/80">
               A home for young creativity, practical learning and technology-led ideas.
             </p>
           </div>
@@ -63,7 +66,7 @@ export function SiteFooter() {
                 size="sm"
                 className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
               >
-                <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
+                <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
                   <MessageCircle className="mr-2 h-4 w-4" />
                   WhatsApp
                 </a>

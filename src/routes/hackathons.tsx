@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Trophy, Calendar, Clock, MapPin } from "lucide-react";
+import { MessageCircle, Trophy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,8 +18,8 @@ function HackathonsPage() {
             Hackathons & Innovation Challenges
           </h1>
           <p className="mx-auto mt-4 max-w-3xl text-lg text-cocoa/80">
-            Discover opportunities to turn ideas into real-world solutions. Check back regularly —
-            new events are added as they open.
+            Discover opportunities to turn ideas into real-world solutions. New events will be added
+            here as they open.
           </p>
         </div>
 
@@ -32,27 +32,22 @@ function HackathonsPage() {
             </CardHeader>
             <CardContent>
               <p className="text-cocoa/80">
-                We are preparing our first season of hackathons and innovation challenges for teens.
-                While there are no open events right now, you can register your interest to be the
-                first to know when registration opens.
+                We are preparing hackathons and innovation challenges for teens. Register your
+                interest and we will let you know as soon as registration opens.
               </p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                <div className="flex items-center gap-3 rounded-lg bg-warm-ivory/50 p-4">
-                  <Calendar className="h-5 w-5 text-antique-gold" />
-                  <span className="text-sm font-medium text-cocoa">Season opens soon</span>
-                </div>
-                <div className="flex items-center gap-3 rounded-lg bg-warm-ivory/50 p-4">
-                  <Clock className="h-5 w-5 text-antique-gold" />
-                  <span className="text-sm font-medium text-cocoa">1–3 day events</span>
-                </div>
-                <div className="flex items-center gap-3 rounded-lg bg-warm-ivory/50 p-4">
-                  <MapPin className="h-5 w-5 text-antique-gold" />
-                  <span className="text-sm font-medium text-cocoa">Online & in-person</span>
-                </div>
-              </div>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button asChild className="bg-cocoa text-warm-ivory hover:bg-cocoa/90">
                   <Link to="/contact">Register interest</Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-cocoa/30 text-cocoa hover:bg-cocoa/5"
+                >
+                  <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
+                    <MessageCircle className="mr-2 h-4 w-4" />
+                    WhatsApp us
+                  </a>
                 </Button>
               </div>
             </CardContent>
@@ -64,8 +59,8 @@ function HackathonsPage() {
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
               "Real-world challenge briefs",
-              "Mentors & workshops",
-              "Prizes and portfolio recognition",
+              "Mentor guidance and workshops",
+              "Recognition for your portfolio",
             ].map((item) => (
               <div
                 key={item}

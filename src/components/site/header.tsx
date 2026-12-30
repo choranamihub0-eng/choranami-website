@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Logo } from "@/components/site/logo";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -15,29 +16,6 @@ const navItems = [
   { label: "Contact", to: "/contact" },
 ];
 
-const LOGO_URL = "/__l5e/assets-v1/c8209ed8-3c7a-4181-96e7-41f73226b982/choranami-logo.jpg";
-
-function BrandLogo() {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  return (
-    <Link to="/" className="flex items-center gap-2">
-      {imgFailed ? (
-        <span className="font-heading text-xl font-semibold tracking-tight text-primary">
-          ChoraNami
-        </span>
-      ) : (
-        <img
-          src={LOGO_URL}
-          alt="ChoraNami"
-          className="h-10 w-auto object-contain"
-          onError={() => setImgFailed(true)}
-        />
-      )}
-    </Link>
-  );
-}
-
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const routerState = useRouterState();
@@ -46,7 +24,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <BrandLogo />
+        <Link to="/" className="flex items-center">
+          <Logo />
+        </Link>
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-1 md:flex">
@@ -78,7 +58,7 @@ export function SiteHeader() {
             size="sm"
             className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
           >
-            <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
+            <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
               WhatsApp
             </a>
           </Button>
@@ -93,7 +73,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72 bg-background">
             <div className="flex flex-col gap-4 pt-6">
-              <BrandLogo />
+              <Logo fallbackClassName="text-2xl" />
               {navItems.map((item) => (
                 <Link
                   key={item.to}
@@ -113,7 +93,7 @@ export function SiteHeader() {
                   <a href="mailto:choranamihub0@gmail.com">Email us</a>
                 </Button>
                 <Button asChild className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90">
-                  <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
+                  <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
                     WhatsApp
                   </a>
                 </Button>

@@ -37,8 +37,8 @@ function ContactPage() {
             <h2 className="mt-4 font-heading text-xl font-semibold text-cocoa">WhatsApp us</h2>
             <p className="mt-2 text-sm text-cocoa/70">Fast replies during office hours.</p>
             <Button asChild className="mt-4 bg-golden-yellow text-cocoa hover:bg-golden-yellow/90">
-              <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
-                071 326 8806
+              <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
+                WhatsApp
               </a>
             </Button>
           </div>
