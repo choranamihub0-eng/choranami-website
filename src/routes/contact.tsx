@@ -8,9 +8,15 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact ChoraNami" },
-      { name: "description", content: "Send ChoraNami a message or contact the team directly by email or WhatsApp." },
+      {
+        name: "description",
+        content: "Send ChoraNami a message or contact the team directly by email or WhatsApp.",
+      },
       { property: "og:title", content: "Contact ChoraNami" },
-      { property: "og:description", content: "Send ChoraNami a message or contact the team directly by email or WhatsApp." },
+      {
+        property: "og:description",
+        content: "Send ChoraNami a message or contact the team directly by email or WhatsApp.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

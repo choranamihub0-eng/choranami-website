@@ -72,14 +72,24 @@ const FORMS: Record<
     icon: UserPlus,
     intro: "Register your interest in AI for Teens and upcoming Learning Hub programmes.",
     nameLabel: "Learner or guardian name",
-    extra: { field: "ageGroup", label: "Age group or grade (optional)", placeholder: "e.g. Grade 10" },
+    extra: {
+      field: "ageGroup",
+      label: "Age group or grade (optional)",
+      placeholder: "e.g. Grade 10",
+    },
   },
 };
 
 const emailHref = "mailto:choranamihub0@gmail.com";
 const whatsappHref = "https://wa.me/254713268806";
 
-export function ContactForm({ initialTab = "enquire", showTabs = true }: { initialTab?: TabKey; showTabs?: boolean }) {
+export function ContactForm({
+  initialTab = "enquire",
+  showTabs = true,
+}: {
+  initialTab?: TabKey;
+  showTabs?: boolean;
+}) {
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
   const [values, setValues] = useState<Record<TabKey, FormFields>>({
     enquire: { ...emptyValues },
@@ -105,8 +115,10 @@ export function ContactForm({ initialTab = "enquire", showTabs = true }: { initi
 
     const formValues = values[tab];
     const details: Record<string, string> = {};
-    if (tab === "sell" && formValues.category.trim()) details["Product or craft category"] = formValues.category.trim();
-    if (tab === "join" && formValues.ageGroup.trim()) details["Age group or grade"] = formValues.ageGroup.trim();
+    if (tab === "sell" && formValues.category.trim())
+      details["Product or craft category"] = formValues.category.trim();
+    if (tab === "join" && formValues.ageGroup.trim())
+      details["Age group or grade"] = formValues.ageGroup.trim();
 
     const parsed = contactSubmissionSchema.safeParse({
       submission_type: SUBMISSION_TYPES[tab],
@@ -119,18 +131,25 @@ export function ContactForm({ initialTab = "enquire", showTabs = true }: { initi
     });
 
     if (!parsed.success) {
-      setFeedback({ tone: "error", message: parsed.error.issues[0]?.message ?? "Please check your details and try again." });
+      setFeedback({
+        tone: "error",
+        message: parsed.error.issues[0]?.message ?? "Please check your details and try again.",
+      });
       return;
     }
 
     try {
       await mutation.mutateAsync({ data: parsed.data });
-      setFeedback({ tone: "success", message: "Your message has been saved for the ChoraNami team to review." });
+      setFeedback({
+        tone: "success",
+        message: "Your message has been saved for the ChoraNami team to review.",
+      });
       setValues((previous) => ({ ...previous, [tab]: { ...emptyValues } }));
     } catch {
       setFeedback({
         tone: "error",
-        message: "We couldn't save your message just now. Please try again or contact us directly below.",
+        message:
+          "We couldn't save your message just now. Please try again or contact us directly below.",
       });
     }
   };
@@ -146,7 +165,10 @@ export function ContactForm({ initialTab = "enquire", showTabs = true }: { initi
       }}
     >
       {showTabs && (
-        <TabsList aria-label="Choose a contact form" className="grid w-full grid-cols-3 bg-warm-ivory/50 text-cocoa/70">
+        <TabsList
+          aria-label="Choose a contact form"
+          className="grid w-full grid-cols-3 bg-warm-ivory/50 text-cocoa/70"
+        >
           {keys.map((key) => {
             const form = FORMS[key];
             return (
@@ -229,7 +251,9 @@ export function ContactForm({ initialTab = "enquire", showTabs = true }: { initi
                   />
                 </div>
                 <div className="space-y-2 md:col-span-2">
-                  <Label htmlFor={`${key}-phone`}>Phone <span className="text-muted-foreground">(optional)</span></Label>
+                  <Label htmlFor={`${key}-phone`}>
+                    Phone <span className="text-muted-foreground">(optional)</span>
+                  </Label>
                   <Input
                     id={`${key}-phone`}
                     name="phone"
@@ -247,7 +271,9 @@ export function ContactForm({ initialTab = "enquire", showTabs = true }: { initi
                     <Input
                       id={`${key}-extra`}
                       value={formValues[form.extra.field]}
-                      onChange={(event) => handleChange(key, form.extra?.field ?? "category", event.target.value)}
+                      onChange={(event) =>
+                        handleChange(key, form.extra?.field ?? "category", event.target.value)
+                      }
                       placeholder={form.extra.placeholder}
                       maxLength={200}
                     />
@@ -269,19 +295,41 @@ export function ContactForm({ initialTab = "enquire", showTabs = true }: { initi
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Button type="submit" disabled={mutation.isPending} className="bg-cocoa text-warm-ivory hover:bg-cocoa/90">
-                  {mutation.isPending ? "Sending…" : <><Send className="mr-2 h-4 w-4" /> Send message</>}
+                <Button
+                  type="submit"
+                  disabled={mutation.isPending}
+                  className="bg-cocoa text-warm-ivory hover:bg-cocoa/90"
+                >
+                  {mutation.isPending ? (
+                    "Sending…"
+                  ) : (
+                    <>
+                      <Send className="mr-2 h-4 w-4" /> Send message
+                    </>
+                  )}
                 </Button>
-                <p className="text-xs text-muted-foreground">Submitting saves your details securely for the ChoraNami team.</p>
+                <p className="text-xs text-muted-foreground">
+                  Submitting saves your details securely for the ChoraNami team.
+                </p>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border/60 pt-5">
-                <span className="mr-1 text-sm text-muted-foreground">Prefer to contact us directly?</span>
+                <span className="mr-1 text-sm text-muted-foreground">
+                  Prefer to contact us directly?
+                </span>
                 <Button asChild size="sm" variant="outline">
-                  <a href={emailHref}><Mail className="mr-2 h-4 w-4" /> Email</a>
+                  <a href={emailHref}>
+                    <Mail className="mr-2 h-4 w-4" /> Email
+                  </a>
                 </Button>
-                <Button asChild size="sm" className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90">
-                  <a href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> WhatsApp</a>
+                <Button
+                  asChild
+                  size="sm"
+                  className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
+                >
+                  <a href={whatsappHref} target="_blank" rel="noreferrer">
+                    <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp
+                  </a>
                 </Button>
               </div>
             </form>
