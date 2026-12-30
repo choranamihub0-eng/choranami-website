@@ -38,14 +38,14 @@ const clubs = [
       "Crochet tools, basic stitches, simple patterns, handmade accessories and small yarn projects.",
   },
   {
-    to: "/clubs/ai-for-teens",
+    to: "/learning-hub",
     title: "AI for Teens",
     tagline: "Understand. Create. Innovate.",
     icon: Bot,
     summary:
-      "Technology education for ages 13–18. Club version of the ChoraNami Learning Hub programme.",
+      "Technology education for ages 13–18 with three tracks: Understand Technology, Create with Technology and Innovate with AI.",
   },
-] as const;
+];
 
 export const Route = createFileRoute("/clubs")({
   component: ClubsPage,

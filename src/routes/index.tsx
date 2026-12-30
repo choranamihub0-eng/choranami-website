@@ -264,7 +264,7 @@ function HomePage() {
             </p>
           </div>
           <div className="mt-10">
-            <ContactForm />
+            <ContactForm initialTab="enquire" showTabs={false} />
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <a
