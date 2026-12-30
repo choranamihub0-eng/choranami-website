@@ -63,7 +63,7 @@ export function SiteFooter() {
                 size="sm"
                 className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
               >
-                <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
+                <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
                   <MessageCircle className="mr-2 h-4 w-4" />
                   WhatsApp
                 </a>

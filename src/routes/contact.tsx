@@ -5,6 +5,16 @@ import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/site/contact-form";
 
 export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact ChoraNami" },
+      { name: "description", content: "Send ChoraNami a message or contact the team directly by email or WhatsApp." },
+      { property: "og:title", content: "Contact ChoraNami" },
+      { property: "og:description", content: "Send ChoraNami a message or contact the team directly by email or WhatsApp." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: ContactPage,
 });
 
@@ -35,9 +45,9 @@ function ContactPage() {
           <div className="rounded-2xl border border-border/60 bg-card p-8 text-center">
             <MessageCircle className="mx-auto h-8 w-8 text-antique-gold" />
             <h2 className="mt-4 font-heading text-xl font-semibold text-cocoa">WhatsApp us</h2>
-            <p className="mt-2 text-sm text-cocoa/70">Fast replies during office hours.</p>
+            <p className="mt-2 text-sm text-cocoa/70">Contact the team directly on WhatsApp.</p>
             <Button asChild className="mt-4 bg-golden-yellow text-cocoa hover:bg-golden-yellow/90">
-              <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
+              <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
                 071 326 8806
               </a>
             </Button>

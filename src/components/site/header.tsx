@@ -78,7 +78,7 @@ export function SiteHeader() {
             size="sm"
             className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
           >
-            <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
+            <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
               WhatsApp
             </a>
           </Button>
@@ -113,7 +113,7 @@ export function SiteHeader() {
                   <a href="mailto:choranamihub0@gmail.com">Email us</a>
                 </Button>
                 <Button asChild className="bg-golden-yellow text-cocoa hover:bg-golden-yellow/90">
-                  <a href="https://wa.me/27713268806" target="_blank" rel="noreferrer">
+                  <a href="https://wa.me/254713268806" target="_blank" rel="noreferrer">
                     WhatsApp
                   </a>
                 </Button>
