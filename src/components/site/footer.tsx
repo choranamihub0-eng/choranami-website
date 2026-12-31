@@ -21,7 +21,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <Link to="/" className="inline-block">
-              <Logo theme="dark" className="max-w-[10rem]" />
+              <Logo theme="dark" className="h-10 md:h-12 max-w-[12rem]" />
             </Link>
             <p className="mt-4 max-w-xs text-sm/6 text-warm-ivory/80">
               A home for young creativity, practical learning and technology-led ideas.

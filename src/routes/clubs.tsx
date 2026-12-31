@@ -3,6 +3,8 @@ import { Bot, Brush, Gem, Palette, Scissors, Spool } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Eyebrow } from "@/components/site/eyebrow";
+import { FadeIn } from "@/components/site/fade-in";
 
 const clubs = [
   {
@@ -10,6 +12,7 @@ const clubs = [
     title: "Art Club",
     tagline: "Imagine. Create. Express.",
     icon: Palette,
+    image: "/images/clubs-art.jpg",
     summary:
       "Drawing, painting, pottery, clay modelling, mixed-media art, creative crafts and textile and bead art.",
   },
@@ -18,6 +21,7 @@ const clubs = [
     title: "Fashion & Design Club",
     tagline: "Think it. Design it. Make it.",
     icon: Scissors,
+    image: "/images/clubs-fashion.jpg",
     summary:
       "Fashion illustration, design concepts, colour and fabric exploration, and original creative collections.",
   },
@@ -26,6 +30,7 @@ const clubs = [
     title: "Beading Club",
     tagline: "Create. Connect. Make Something Beautiful.",
     icon: Gem,
+    image: "/images/clubs-art.jpg",
     summary:
       "Bracelet and necklace making, beaded accessories, colour combinations and decorative bead art.",
   },
@@ -34,6 +39,7 @@ const clubs = [
     title: "Crochet Club",
     tagline: "Learn a Stitch. Create Something New.",
     icon: Spool,
+    image: "/images/clubs-crochet.jpg",
     summary:
       "Crochet tools, basic stitches, simple patterns, handmade accessories and small yarn projects.",
   },
@@ -42,6 +48,7 @@ const clubs = [
     title: "AI for Teens",
     tagline: "Understand. Create. Innovate.",
     icon: Bot,
+    image: "/images/tile-learning.jpg",
     summary:
       "Technology education for ages 13–18 with three tracks: Understand Technology, Create with Technology and Innovate with AI.",
   },
@@ -53,50 +60,82 @@ export const Route = createFileRoute("/clubs")({
 
 function ClubsPage() {
   return (
-    <div className="flex flex-col px-4 py-16 md:py-24">
-      <div className="container mx-auto max-w-5xl">
-        <div className="text-center">
-          <Brush className="mx-auto h-10 w-10 text-antique-gold" />
-          <h1 className="mt-4 font-heading text-4xl font-bold text-cocoa md:text-5xl">
-            ChoraNami Clubs
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-cocoa/80">
-            Creative spaces where young people develop skills, build confidence and share their work
-            with others.
-          </p>
+    <div className="flex flex-col">
+      {/* Hero */}
+      <section className="bg-warm-ivory px-4 py-20 md:py-28">
+        <div className="container mx-auto max-w-5xl">
+          <FadeIn>
+            <div className="text-center">
+              <Brush className="mx-auto h-10 w-10 text-antique-gold" />
+              <h1 className="mt-4 font-heading text-5xl font-bold text-cocoa md:text-6xl lg:text-7xl">
+                ChoraNami Clubs
+              </h1>
+              <p className="mx-auto mt-4 max-w-2xl text-lg text-cocoa/70 md:text-xl">
+                Creative spaces where young people develop skills, build confidence and share their
+                work with others.
+              </p>
+            </div>
+          </FadeIn>
         </div>
+      </section>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {clubs.map((club) => (
-            <Card key={club.to} className="border-border/60 bg-card">
-              <CardHeader>
-                <club.icon className="h-8 w-8 text-antique-gold" />
-                <CardTitle className="font-heading text-2xl text-cocoa">{club.title}</CardTitle>
-                <p className="text-sm font-medium text-antique-gold">{club.tagline}</p>
-              </CardHeader>
-              <CardContent>
-                <p className="text-cocoa/80">{club.summary}</p>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="mt-6 border-cocoa/30 text-cocoa hover:bg-cocoa/5"
-                >
-                  <Link to={club.to}>Explore {club.title}</Link>
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+      {/* Clubs grid */}
+      <section className="bg-soft-sand px-4 py-20 md:py-28">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid gap-6 md:grid-cols-2">
+            {clubs.map((club, index) => (
+              <FadeIn key={club.to} delay={index * 70}>
+                <Card className="group overflow-hidden rounded-[2.5rem] border-border/60 bg-card shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                  <div className="h-56 overflow-hidden">
+                    <img
+                      src={club.image}
+                      alt={club.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  </div>
+                  <CardHeader>
+                    <club.icon className="h-8 w-8 text-antique-gold" />
+                    <CardTitle className="font-heading text-2xl text-cocoa">{club.title}</CardTitle>
+                    <p className="text-sm font-medium text-antique-gold">{club.tagline}</p>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-cocoa/80">{club.summary}</p>
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="mt-6 rounded-full border-cocoa/30 text-cocoa hover:bg-cocoa/5"
+                    >
+                      <Link to={club.to}>Explore {club.title}</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </FadeIn>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <div className="mt-16 text-center">
-          <p className="text-cocoa/80">
-            Want to bring a ChoraNami club to your school or community?
-          </p>
-          <Button asChild className="mt-4 bg-cocoa text-warm-ivory hover:bg-cocoa/90">
-            <Link to="/contact">Enquire about clubs</Link>
-          </Button>
+      {/* CTA */}
+      <section className="bg-cocoa px-4 py-20 text-warm-ivory md:py-28">
+        <div className="container mx-auto max-w-4xl text-center">
+          <FadeIn>
+            <Eyebrow dark>Bring ChoraNami to you</Eyebrow>
+            <h2 className="mt-4 font-heading text-3xl font-bold md:text-4xl">
+              Want to start a club at your school or in your community?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-warm-ivory/80">
+              We run weekly practical clubs with materials, aprons and end-of-term reporting.
+            </p>
+            <Button
+              asChild
+              size="lg"
+              className="mt-8 bg-golden-yellow text-cocoa hover:bg-golden-yellow/90"
+            >
+              <Link to="/contact">Enquire about clubs</Link>
+            </Button>
+          </FadeIn>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

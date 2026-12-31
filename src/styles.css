@@ -81,6 +81,7 @@
   --color-antique-gold: var(--antique-gold);
   --color-warm-ivory: var(--warm-ivory);
   --color-golden-yellow: var(--golden-yellow);
+  --color-soft-sand: var(--soft-sand);
 }
 
 :root {
@@ -110,6 +111,7 @@
   --antique-gold: oklch(0.6594 0.1106 80.4);
   --warm-ivory: oklch(0.9425 0.0205 81.8);
   --golden-yellow: oklch(0.7923 0.1164 90.2);
+  --soft-sand: oklch(0.875 0.0305 83.5);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);

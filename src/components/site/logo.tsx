@@ -9,12 +9,14 @@ interface LogoProps {
 export function Logo({ className, fallbackClassName, theme = "light" }: LogoProps) {
   const [failed, setFailed] = useState(false);
 
+  const src = theme === "dark" ? "/choranami-logo-light.png" : "/choranami-logo.png";
+
   if (failed) {
     return (
       <span
-        className={`font-heading text-2xl font-semibold tracking-tight ${
+        className={`font-heading font-semibold tracking-tight ${
           theme === "dark" ? "text-warm-ivory" : "text-cocoa"
-        } ${fallbackClassName ?? ""}`}
+        } ${fallbackClassName ?? "text-2xl"}`}
       >
         ChoraNami
       </span>
@@ -23,9 +25,9 @@ export function Logo({ className, fallbackClassName, theme = "light" }: LogoProp
 
   return (
     <img
-      src="/choranami-logo.png"
+      src={src}
       alt="ChoraNami"
-      className={`h-10 w-auto object-contain ${className ?? ""}`}
+      className={`h-auto w-auto object-contain ${className ?? "h-10"}`}
       onError={() => setFailed(true)}
     />
   );

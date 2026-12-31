@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80">
+  <defs>
+    <style>
+      .mark-bg { fill: #D8B85D; }
+      .mark-text { fill: #593C29; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 26px; }
+      .word { fill: #593C29; font-family: Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em; }
+    </style>
+  </defs>
+  <!-- paint-splash blob -->
+  <path class="mark-bg" d="M45,10 C65,8 78,22 76,40 C74,58 60,72 42,70 C24,68 10,54 12,36 C14,18 28,12 45,10 Z M30,35 C35,30 45,32 48,40 C50,48 45,55 38,55 C30,55 25,48 28,40 C28,38 29,36 30,35 Z"/>
+  <text x="44" y="48" text-anchor="middle" class="mark-text">C$N</text>
+  <text x="96" y="52" class="word">ChoraNami</text>
+</svg>
