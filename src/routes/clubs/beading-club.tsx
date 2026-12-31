@@ -38,7 +38,7 @@ function BeadingClubPage() {
       title="Beading Club"
       tagline="Create. Connect. Make Something Beautiful."
       description="The Beading Club develops creativity and practical design skills through beadwork. Learners experiment with colours, shapes and patterns while creating unique accessories and decorative pieces."
-      image="/images/clubs-art.jpg"
+      image="/images/clubs-beading.jpg"
     >
       <div className="grid gap-6 md:grid-cols-3">
         {[

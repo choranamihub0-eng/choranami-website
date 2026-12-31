@@ -120,7 +120,8 @@ function LearningHubPage() {
               <div className="overflow-hidden rounded-[2rem] border border-border/60 shadow-sm">
                 <img
                   src="/images/hero-tech.jpg"
-                  alt="Technology and creative learning"
+                  alt="Teens exploring technology and AI in the Learning Hub"
+                  loading="lazy"
                   className="h-64 w-full object-cover md:h-80"
                 />
               </div>

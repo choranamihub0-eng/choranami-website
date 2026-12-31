@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/site/contact-form";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { FadeIn } from "@/components/site/fade-in";
-import { Logo } from "@/components/site/logo";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -97,7 +96,7 @@ const clubHighlights = [
     icon: Gem,
     title: "Beading Club",
     description: "Create beaded accessories and decorative bead art.",
-    image: "/images/clubs-art.jpg",
+    image: "/images/clubs-beading.jpg",
   },
 ];
 
@@ -121,11 +120,7 @@ function HomePage() {
             {/* Left: copy */}
             <FadeIn direction="left">
               <div className="text-center lg:text-left">
-                <Logo
-                  className="mx-auto h-20 md:h-28 lg:mx-0 lg:h-32"
-                  fallbackClassName="text-5xl md:text-6xl"
-                />
-                <h1 className="mt-6 font-heading text-5xl font-bold leading-[1.05] text-cocoa md:text-6xl lg:text-7xl">
+                <h1 className="font-heading text-5xl font-bold leading-[1.05] text-cocoa md:text-6xl lg:text-7xl">
                   Let's create together
                 </h1>
                 <p className="mx-auto mt-6 max-w-xl text-lg text-cocoa/80 md:text-xl lg:mx-0">
@@ -154,28 +149,28 @@ function HomePage() {
                 <div className="row-span-2 overflow-hidden rounded-[2rem] shadow-xl">
                   <img
                     src={heroImages.art}
-                    alt="Art and creative making"
+                    alt="African children painting and making art in a bright studio"
                     className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                   />
                 </div>
                 <div className="overflow-hidden rounded-[2rem] shadow-xl">
                   <img
                     src={heroImages.fashion}
-                    alt="Fashion and design"
+                    alt="Teens and adults sketching fashion designs in a creative workshop"
                     className="h-48 w-full object-cover transition-transform duration-700 hover:scale-105 md:h-56"
                   />
                 </div>
                 <div className="overflow-hidden rounded-[2rem] shadow-xl">
                   <img
                     src={heroImages.tech}
-                    alt="Teens learning with technology"
+                    alt="Teens learning technology and AI on laptops with a mentor"
                     className="h-48 w-full object-cover transition-transform duration-700 hover:scale-105 md:h-56"
                   />
                 </div>
                 <div className="col-span-2 overflow-hidden rounded-[2rem] shadow-xl">
                   <img
                     src={heroImages.crochet}
-                    alt="Crochet and handmade crafts"
+                    alt="Hands crocheting with warm coloured yarn and wooden hooks"
                     className="h-40 w-full object-cover transition-transform duration-700 hover:scale-105 md:h-48"
                   />
                 </div>
@@ -215,7 +210,8 @@ function HomePage() {
                 >
                   <img
                     src={tile.image}
-                    alt={tile.title}
+                    alt={`${tile.title} preview`}
+                    loading="lazy"
                     className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cocoa/90 via-cocoa/40 to-transparent" />
@@ -267,6 +263,7 @@ function HomePage() {
                     <img
                       src={club.image}
                       alt={club.title}
+                      loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   </div>

@@ -30,7 +30,7 @@ const clubs = [
     title: "Beading Club",
     tagline: "Create. Connect. Make Something Beautiful.",
     icon: Gem,
-    image: "/images/clubs-art.jpg",
+    image: "/images/clubs-beading.jpg",
     summary:
       "Bracelet and necklace making, beaded accessories, colour combinations and decorative bead art.",
   },
@@ -89,7 +89,8 @@ function ClubsPage() {
                   <div className="h-56 overflow-hidden">
                     <img
                       src={club.image}
-                      alt={club.title}
+                      alt={`${club.title} activity`}
+                      loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   </div>

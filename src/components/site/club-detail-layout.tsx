@@ -54,7 +54,8 @@ export function ClubDetailLayout({
             <div className="overflow-hidden rounded-[2.5rem] shadow-2xl">
               <img
                 src={image}
-                alt={title}
+                alt={`${title} creative session`}
+                loading="lazy"
                 className="h-64 w-full object-cover md:h-80 lg:h-96"
               />
             </div>

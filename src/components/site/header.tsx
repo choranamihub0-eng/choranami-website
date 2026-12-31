@@ -25,7 +25,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link to="/" className="flex items-center">
-          <Logo className="h-10 md:h-11" />
+          <Logo className="h-9 md:h-10" />
         </Link>
 
         {/* Desktop nav */}
@@ -73,7 +73,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72 bg-background">
             <div className="flex flex-col gap-4 pt-6">
-              <Logo className="h-10" />
+              <Logo className="h-9" />
               {navItems.map((item) => (
                 <Link
                   key={item.to}
