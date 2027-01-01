@@ -15,12 +15,18 @@ import { Route as ChoranamiStudioRouteImport } from './routes/choranami-studio'
 import { Route as ClubsRouteImport } from './routes/clubs'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HackathonsRouteImport } from './routes/hackathons'
+import { Route as HubRouteImport } from './routes/hub'
 import { Route as LearningHubRouteImport } from './routes/learning-hub'
 import { Route as ClubsAiForTeensRouteImport } from './routes/clubs/ai-for-teens'
 import { Route as ClubsArtClubRouteImport } from './routes/clubs/art-club'
 import { Route as ClubsBeadingClubRouteImport } from './routes/clubs/beading-club'
 import { Route as ClubsCrochetClubRouteImport } from './routes/clubs/crochet-club'
 import { Route as ClubsFashionClubRouteImport } from './routes/clubs/fashion-club'
+import { Route as HubIndexRouteImport } from './routes/hub.index'
+import { Route as HubLearnerRouteImport } from './routes/hub.learner'
+import { Route as HubLoginRouteImport } from './routes/hub.login'
+import { Route as HubReviewerRouteImport } from './routes/hub.reviewer'
+import { Route as HubTutorRouteImport } from './routes/hub.tutor'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +56,11 @@ const ContactRoute = ContactRouteImport.update({
 const HackathonsRoute = HackathonsRouteImport.update({
   id: '/hackathons',
   path: '/hackathons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HubRoute = HubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearningHubRoute = LearningHubRouteImport.update({
@@ -82,6 +93,31 @@ const ClubsFashionClubRoute = ClubsFashionClubRouteImport.update({
   path: '/fashion-club',
   getParentRoute: () => ClubsRoute,
 } as any)
+const HubIndexRoute = HubIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HubRoute,
+} as any)
+const HubLearnerRoute = HubLearnerRouteImport.update({
+  id: '/learner',
+  path: '/learner',
+  getParentRoute: () => HubRoute,
+} as any)
+const HubLoginRoute = HubLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => HubRoute,
+} as any)
+const HubReviewerRoute = HubReviewerRouteImport.update({
+  id: '/reviewer',
+  path: '/reviewer',
+  getParentRoute: () => HubRoute,
+} as any)
+const HubTutorRoute = HubTutorRouteImport.update({
+  id: '/tutor',
+  path: '/tutor',
+  getParentRoute: () => HubRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -90,12 +126,18 @@ export interface FileRoutesByFullPath {
   '/clubs': typeof ClubsRouteWithChildren
   '/contact': typeof ContactRoute
   '/hackathons': typeof HackathonsRoute
+  '/hub': typeof HubRouteWithChildren
   '/learning-hub': typeof LearningHubRoute
   '/clubs/ai-for-teens': typeof ClubsAiForTeensRoute
   '/clubs/art-club': typeof ClubsArtClubRoute
   '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
+  '/hub/learner': typeof HubLearnerRoute
+  '/hub/login': typeof HubLoginRoute
+  '/hub/reviewer': typeof HubReviewerRoute
+  '/hub/tutor': typeof HubTutorRoute
+  '/hub/': typeof HubIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,6 +152,11 @@ export interface FileRoutesByTo {
   '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
+  '/hub/learner': typeof HubLearnerRoute
+  '/hub/login': typeof HubLoginRoute
+  '/hub/reviewer': typeof HubReviewerRoute
+  '/hub/tutor': typeof HubTutorRoute
+  '/hub': typeof HubIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -119,12 +166,18 @@ export interface FileRoutesById {
   '/clubs': typeof ClubsRouteWithChildren
   '/contact': typeof ContactRoute
   '/hackathons': typeof HackathonsRoute
+  '/hub': typeof HubRouteWithChildren
   '/learning-hub': typeof LearningHubRoute
   '/clubs/ai-for-teens': typeof ClubsAiForTeensRoute
   '/clubs/art-club': typeof ClubsArtClubRoute
   '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
+  '/hub/learner': typeof HubLearnerRoute
+  '/hub/login': typeof HubLoginRoute
+  '/hub/reviewer': typeof HubReviewerRoute
+  '/hub/tutor': typeof HubTutorRoute
+  '/hub/': typeof HubIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -135,12 +188,18 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/contact'
     | '/hackathons'
+    | '/hub'
     | '/learning-hub'
     | '/clubs/ai-for-teens'
     | '/clubs/art-club'
     | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
+    | '/hub/learner'
+    | '/hub/login'
+    | '/hub/reviewer'
+    | '/hub/tutor'
+    | '/hub/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +214,11 @@ export interface FileRouteTypes {
     | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
+    | '/hub/learner'
+    | '/hub/login'
+    | '/hub/reviewer'
+    | '/hub/tutor'
+    | '/hub'
   id:
     | '__root__'
     | '/'
@@ -163,12 +227,18 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/contact'
     | '/hackathons'
+    | '/hub'
     | '/learning-hub'
     | '/clubs/ai-for-teens'
     | '/clubs/art-club'
     | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
+    | '/hub/learner'
+    | '/hub/login'
+    | '/hub/reviewer'
+    | '/hub/tutor'
+    | '/hub/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -178,6 +248,7 @@ export interface RootRouteChildren {
   ClubsRoute: typeof ClubsRouteWithChildren
   ContactRoute: typeof ContactRoute
   HackathonsRoute: typeof HackathonsRoute
+  HubRoute: typeof HubRouteWithChildren
   LearningHubRoute: typeof LearningHubRoute
 }
 
@@ -225,6 +296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HackathonsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hub': {
+      id: '/hub'
+      path: '/hub'
+      fullPath: '/hub'
+      preLoaderRoute: typeof HubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learning-hub': {
       id: '/learning-hub'
       path: '/learning-hub'
@@ -267,6 +345,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClubsFashionClubRouteImport
       parentRoute: typeof ClubsRoute
     }
+    '/hub/': {
+      id: '/hub/'
+      path: '/'
+      fullPath: '/hub/'
+      preLoaderRoute: typeof HubIndexRouteImport
+      parentRoute: typeof HubRoute
+    }
+    '/hub/learner': {
+      id: '/hub/learner'
+      path: '/learner'
+      fullPath: '/hub/learner'
+      preLoaderRoute: typeof HubLearnerRouteImport
+      parentRoute: typeof HubRoute
+    }
+    '/hub/login': {
+      id: '/hub/login'
+      path: '/login'
+      fullPath: '/hub/login'
+      preLoaderRoute: typeof HubLoginRouteImport
+      parentRoute: typeof HubRoute
+    }
+    '/hub/reviewer': {
+      id: '/hub/reviewer'
+      path: '/reviewer'
+      fullPath: '/hub/reviewer'
+      preLoaderRoute: typeof HubReviewerRouteImport
+      parentRoute: typeof HubRoute
+    }
+    '/hub/tutor': {
+      id: '/hub/tutor'
+      path: '/tutor'
+      fullPath: '/hub/tutor'
+      preLoaderRoute: typeof HubTutorRouteImport
+      parentRoute: typeof HubRoute
+    }
   }
 }
 
@@ -288,6 +401,24 @@ const ClubsRouteChildren: ClubsRouteChildren = {
 
 const ClubsRouteWithChildren = ClubsRoute._addFileChildren(ClubsRouteChildren)
 
+interface HubRouteChildren {
+  HubLearnerRoute: typeof HubLearnerRoute
+  HubLoginRoute: typeof HubLoginRoute
+  HubReviewerRoute: typeof HubReviewerRoute
+  HubTutorRoute: typeof HubTutorRoute
+  HubIndexRoute: typeof HubIndexRoute
+}
+
+const HubRouteChildren: HubRouteChildren = {
+  HubLearnerRoute: HubLearnerRoute,
+  HubLoginRoute: HubLoginRoute,
+  HubReviewerRoute: HubReviewerRoute,
+  HubTutorRoute: HubTutorRoute,
+  HubIndexRoute: HubIndexRoute,
+}
+
+const HubRouteWithChildren = HubRoute._addFileChildren(HubRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChoranamiMadeRoute: ChoranamiMadeRoute,
@@ -295,6 +426,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsRoute: ClubsRouteWithChildren,
   ContactRoute: ContactRoute,
   HackathonsRoute: HackathonsRoute,
+  HubRoute: HubRouteWithChildren,
   LearningHubRoute: LearningHubRoute,
 }
 export const routeTree = rootRouteImport
