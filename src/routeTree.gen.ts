@@ -23,6 +23,7 @@ import { Route as ClubsBeadingClubRouteImport } from './routes/clubs/beading-clu
 import { Route as ClubsCrochetClubRouteImport } from './routes/clubs/crochet-club'
 import { Route as ClubsFashionClubRouteImport } from './routes/clubs/fashion-club'
 import { Route as HubIndexRouteImport } from './routes/hub.index'
+import { Route as HubAdminRouteImport } from './routes/hub.admin'
 import { Route as HubLearnerRouteImport } from './routes/hub.learner'
 import { Route as HubLoginRouteImport } from './routes/hub.login'
 import { Route as HubReviewerRouteImport } from './routes/hub.reviewer'
@@ -98,6 +99,11 @@ const HubIndexRoute = HubIndexRouteImport.update({
   path: '/',
   getParentRoute: () => HubRoute,
 } as any)
+const HubAdminRoute = HubAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => HubRoute,
+} as any)
 const HubLearnerRoute = HubLearnerRouteImport.update({
   id: '/learner',
   path: '/learner',
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
+  '/hub/admin': typeof HubAdminRoute
   '/hub/learner': typeof HubLearnerRoute
   '/hub/login': typeof HubLoginRoute
   '/hub/reviewer': typeof HubReviewerRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
+  '/hub/admin': typeof HubAdminRoute
   '/hub/learner': typeof HubLearnerRoute
   '/hub/login': typeof HubLoginRoute
   '/hub/reviewer': typeof HubReviewerRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/clubs/beading-club': typeof ClubsBeadingClubRoute
   '/clubs/crochet-club': typeof ClubsCrochetClubRoute
   '/clubs/fashion-club': typeof ClubsFashionClubRoute
+  '/hub/admin': typeof HubAdminRoute
   '/hub/learner': typeof HubLearnerRoute
   '/hub/login': typeof HubLoginRoute
   '/hub/reviewer': typeof HubReviewerRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
+    | '/hub/admin'
     | '/hub/learner'
     | '/hub/login'
     | '/hub/reviewer'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
+    | '/hub/admin'
     | '/hub/learner'
     | '/hub/login'
     | '/hub/reviewer'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/clubs/beading-club'
     | '/clubs/crochet-club'
     | '/clubs/fashion-club'
+    | '/hub/admin'
     | '/hub/learner'
     | '/hub/login'
     | '/hub/reviewer'
@@ -352,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HubIndexRouteImport
       parentRoute: typeof HubRoute
     }
+    '/hub/admin': {
+      id: '/hub/admin'
+      path: '/admin'
+      fullPath: '/hub/admin'
+      preLoaderRoute: typeof HubAdminRouteImport
+      parentRoute: typeof HubRoute
+    }
     '/hub/learner': {
       id: '/hub/learner'
       path: '/learner'
@@ -402,6 +421,7 @@ const ClubsRouteChildren: ClubsRouteChildren = {
 const ClubsRouteWithChildren = ClubsRoute._addFileChildren(ClubsRouteChildren)
 
 interface HubRouteChildren {
+  HubAdminRoute: typeof HubAdminRoute
   HubLearnerRoute: typeof HubLearnerRoute
   HubLoginRoute: typeof HubLoginRoute
   HubReviewerRoute: typeof HubReviewerRoute
@@ -410,6 +430,7 @@ interface HubRouteChildren {
 }
 
 const HubRouteChildren: HubRouteChildren = {
+  HubAdminRoute: HubAdminRoute,
   HubLearnerRoute: HubLearnerRoute,
   HubLoginRoute: HubLoginRoute,
   HubReviewerRoute: HubReviewerRoute,

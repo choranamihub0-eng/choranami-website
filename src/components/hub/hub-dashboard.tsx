@@ -8,7 +8,7 @@ const roleLabels: Record<HubRole, string> = {
   learner: "Learner",
 };
 
-export function HubDashboard({ role }: { role: Exclude<HubRole, "admin"> }) {
+export function HubDashboard({ role }: { role: HubRole }) {
   return (
     <HubShell signedIn>
       <section className="site-container py-10 sm:py-14 lg:py-20">
