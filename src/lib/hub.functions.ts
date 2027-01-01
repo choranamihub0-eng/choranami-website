@@ -4,6 +4,15 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
+import {
+  assertCanRemoveAdmin,
+  createHubUserSchema,
+  deleteSchoolSchema,
+  roleChangeSchema,
+  schoolFields,
+  updateSchoolSchema,
+  userListSchema,
+} from "@/lib/hub.schemas";
 import { HUB_ROLES, type HubRole } from "@/lib/hub-roles";
 
 type HubSupabase = SupabaseClient<Database>;
@@ -36,11 +45,6 @@ export const getHubRoles = createServerFn({ method: "GET" })
 
     return { roles: checks.filter((role): role is HubRole => role !== null) };
   });
-
-const userListSchema = z.object({
-  page: z.number().int().min(1).max(10_000),
-  pageSize: z.number().int().min(1).max(50),
-});
 
 export const listHubUsers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -103,33 +107,6 @@ export const listHubUsers = createServerFn({ method: "GET" })
     };
   });
 
-const optionalContact = z.string().trim().max(200).optional();
-const guardianSchema = z.object({
-  full_name: z.string().trim().min(1).max(200),
-  phone: z.string().trim().max(40).optional(),
-  email: z.union([z.email(), z.literal("")]).optional(),
-  relationship: z.string().trim().min(1).max(80),
-});
-
-const createHubUserSchema = z
-  .object({
-    email: z.email().max(254),
-    password: z.string().min(10).max(72),
-    full_name: z.string().trim().min(1).max(200),
-    phone: z.string().trim().max(40).optional(),
-    role: z.enum(["learner", "tutor", "reviewer"]),
-    school_id: z.uuid().optional(),
-    guardian: guardianSchema.optional(),
-  })
-  .superRefine((value, ctx) => {
-    if (value.role === "learner" && !value.guardian) {
-      ctx.addIssue({ code: "custom", path: ["guardian"], message: "Guardian details are required for learners." });
-    }
-    if (value.role !== "learner" && value.guardian) {
-      ctx.addIssue({ code: "custom", path: ["guardian"], message: "Guardian details are only for learners." });
-    }
-  });
-
 export const createHubUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((payload) => createHubUserSchema.parse(payload))
@@ -187,12 +164,6 @@ export const createHubUser = createServerFn({ method: "POST" })
     return { success: true };
   });
 
-const roleChangeSchema = z.object({
-  userId: z.uuid(),
-  role: z.enum(HUB_ROLES),
-  action: z.enum(["assign", "remove"]),
-});
-
 export const changeHubRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((payload) => roleChangeSchema.parse(payload))
@@ -214,7 +185,7 @@ export const changeHubRole = createServerFn({ method: "POST" })
         .select("id", { count: "exact", head: true })
         .eq("role", "admin");
       if (error) throw new Error("Unable to verify administrator access.");
-      if ((count ?? 0) <= 1) throw new Error("The last administrator cannot be removed.");
+      assertCanRemoveAdmin(count);
     }
 
     const { error } = await context.supabase
@@ -225,11 +196,6 @@ export const changeHubRole = createServerFn({ method: "POST" })
     if (error) throw new Error("Unable to remove this role.");
     return { success: true };
   });
-
-const schoolFields = z.object({
-  name: z.string().trim().min(1).max(200),
-  county: optionalContact,
-});
 
 export const createHubSchool = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -243,8 +209,6 @@ export const createHubSchool = createServerFn({ method: "POST" })
     if (error) throw new Error("Unable to add this school.");
     return { success: true };
   });
-
-const updateSchoolSchema = schoolFields.extend({ id: z.uuid() });
 
 export const updateHubSchool = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -261,7 +225,7 @@ export const updateHubSchool = createServerFn({ method: "POST" })
 
 export const deleteHubSchool = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((payload) => z.object({ id: z.uuid() }).parse(payload))
+  .inputValidator((payload) => deleteSchoolSchema.parse(payload))
   .handler(async ({ data, context }) => {
     await assertHubAdmin(context.supabase, context.userId);
     const { error } = await context.supabase.from("schools").delete().eq("id", data.id);
