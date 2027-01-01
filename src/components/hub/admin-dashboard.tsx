@@ -184,7 +184,7 @@ function CreateUserDialog({
           full_name: fullName.trim(),
           phone: phone.trim() || undefined,
           role,
-          school_id: schoolId || undefined,
+          school_id: schoolId && schoolId !== "none" ? schoolId : undefined,
           guardian:
             role === "learner"
               ? {
@@ -289,7 +289,7 @@ function CreateUserDialog({
                   <SelectValue placeholder="Select school" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">None</SelectItem>
+                  <SelectItem value="none">None</SelectItem>
                   {schools.map((school) => (
                     <SelectItem key={school.id} value={school.id}>
                       {school.name}
